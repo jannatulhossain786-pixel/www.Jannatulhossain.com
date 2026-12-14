@@ -420,6 +420,10 @@
             display: block;
             text-align: center;
         }
+        .btn-gold-action:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
 
         .vip-stats-row {
             display: flex;
@@ -431,7 +435,8 @@
             font-size: 12px;
             color: var(--text-light);
         }
-        .vip-stat { cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .vip-stat { cursor: pointer; display: flex; align-items: center; gap: 5px; user-select: none; transition: transform 0.15s; }
+        .vip-stat:active { transform: scale(0.92); }
         .vip-stat.active-like { color: #ff4757; font-weight: 700; }
 
         /* Modals */
@@ -676,7 +681,7 @@
         </div>
     </div>
 
-    <!-- Admin Modal (Zero Firebase Storage Usage for Media) -->
+    <!-- Admin Modal -->
     <div class="vip-modal-overlay" id="admin-modal" onclick='closeModal(event, "admin-modal")'>
         <div class="vip-modal-box" onclick="event.stopPropagation()">
             <div class="modal-head">
@@ -901,7 +906,7 @@
         </div>
     </div>
 
-    <!-- VIP Sticky Bottom Navigation (Custom Luxury SVG Icons) -->
+    <!-- VIP Sticky Bottom Navigation -->
     <div class="vip-bottom-nav">
         <div class="bottom-nav-item active" onclick="refreshHomePage()">
             <span class="vip-nav-icon">
@@ -994,6 +999,10 @@
         var ADMIN_EMAIL = "jannatulhossain786@gmail.com";
         var activeCommentPostId = null;
 
+        function getCleanId(id) {
+            return String(id).replace(/[^a-zA-Z0-9]/g, '');
+        }
+
         function toggleThemeMode() {
             document.body.classList.toggle('light-mode');
             var isLight = document.body.classList.contains('light-mode');
@@ -1075,7 +1084,7 @@
             slideInterval = setInterval(nextSlide, 4500);
         }
 
-        // ================= ADMIN DASHBOARD (WEBSITE HOSTED MEDIA URLS) =================
+        // ================= ADMIN DASHBOARD =================
         function openAdminDashboard() {
             document.getElementById('userMenuDropdown').style.display = 'none';
             document.getElementById('admin-modal').style.display = 'flex';
@@ -1157,13 +1166,14 @@
         function setupCards() {
             db.ref('vip_dynamic_posts').on('child_added', function(snapshot) {
                 var item = snapshot.val();
-                var id = snapshot.key;
-                if(document.querySelector('.vip-card[data-id="' + id + '"]')) return;
+                var rawId = snapshot.key;
+                var cleanId = getCleanId(rawId);
+                if(document.querySelector('.vip-card[data-id="' + cleanId + '"]')) return;
 
                 var grid = document.getElementById('vipGrid');
                 var card = document.createElement('div');
                 card.className = 'vip-card';
-                card.setAttribute('data-id', id);
+                card.setAttribute('data-id', cleanId);
                 card.setAttribute('data-category', item.category);
 
                 var isVideo = (item.category === 'VIDEO');
@@ -1178,8 +1188,11 @@
                     mediaPreview = '<img src="' + item.mediaUrl + '" alt="Preview" />';
                 }
 
+                var safeTitle = (item.title || 'VIP Content').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                var safeUrl = (item.downloadLink || item.mediaUrl || '').replace(/'/g, "\\'");
+
                 card.innerHTML = `
-                    <div class="media-preview-box" onclick="handleMediaClick(this, '${id}')">
+                    <div class="media-preview-box" onclick="handleMediaClick(this, '${cleanId}')">
                         <span class="badge-type">${item.category}</span>
                         ${mediaPreview}
                     </div>
@@ -1189,16 +1202,16 @@
                     </div>
                     <h3 class="card-title"><a href="javascript:void(0)">${item.title}</a></h3>
                     <div class="card-meta">VIP Verified Direct Access</div>
-                    <button class="btn-gold-action" onclick="handleActionClick(this, '${id}', '${item.downloadLink || item.mediaUrl}')">DOWNLOAD</button>
+                    <button class="btn-gold-action" onclick="handleActionClick(this, '${cleanId}', '${safeUrl}')">DOWNLOAD</button>
                     <div class="vip-stats-row">
-                        <div class="vip-stat" onclick="incrementView(this, '${id}')">👁 <span class="view-num">0</span></div>
-                        <div class="vip-stat" onclick="toggleLike(this, '${id}')">♥ <span class="like-num">0</span></div>
-                        <div class="vip-stat" onclick="openCommentsModal('${id}')">💬 <span class="comment-num">0</span></div>
-                        <div class="vip-stat" onclick="shareLink('${item.title}', window.location.href)">&#10150; Share</div>
+                        <div class="vip-stat" onclick="incrementView('${cleanId}')">👁 <span class="view-num">0</span></div>
+                        <div class="vip-stat like-btn" onclick="toggleLike(this, '${cleanId}')">♥ <span class="like-num">0</span></div>
+                        <div class="vip-stat" onclick="openCommentsModal('${cleanId}')">💬 <span class="comment-num">0</span></div>
+                        <div class="vip-stat" onclick="shareLink('${safeTitle}', window.location.href, '${cleanId}')">&#10150; <span class="share-num">0</span></div>
                     </div>
                 `;
                 grid.insertBefore(card, grid.firstChild);
-                attachCardRealtime(card, id);
+                attachCardRealtime(card, cleanId);
             });
         }
 
@@ -1215,11 +1228,16 @@
                 var el = card.querySelector('.comment-num');
                 if(el) el.innerText = snap.numChildren() || 0;
             });
+            db.ref('vip_posts/' + cleanId + '/shares').on('value', function(snap) {
+                var el = card.querySelector('.share-num');
+                if(el) el.innerText = snap.val() || 0;
+            });
 
             var user = auth.currentUser;
             if(user) {
                 db.ref('vip_posts/' + cleanId + '/userLikes/' + user.uid).once('value', function(snap) {
-                    if(snap.exists()) card.querySelector('.vip-stat:nth-child(2)').classList.add('active-like');
+                    var likeBtn = card.querySelector('.like-btn');
+                    if(snap.exists() && likeBtn) likeBtn.classList.add('active-like');
                 });
             }
         }
@@ -1227,7 +1245,7 @@
         // ================= VIDEO PLAYER & PHOTO PREVIEW =================
         function handleMediaClick(box, id) {
             var card = box.closest('.vip-card');
-            incrementView(card, id);
+            incrementView(id);
             var cat = card.getAttribute('data-category');
             var hiddenBody = card.querySelector('.hidden-post-body');
             var modal = document.getElementById('media-viewer-modal');
@@ -1267,13 +1285,11 @@
                 } else if (rawLink) {
                     body.innerHTML = '<video src="' + rawLink + '" controls autoplay playsinline style="width:100%; max-height:65vh; border-radius:10px; background:#000; outline:none;"></video>';
                 } else {
-                    var postUrl = card.querySelector('.card-title a').href;
-                    window.location.href = postUrl;
                     return;
                 }
                 modal.style.display = 'flex';
             } else {
-                var targetUrl = findDownloadLink(hiddenBody) || card.querySelector('.card-title a').href;
+                var targetUrl = findDownloadLink(hiddenBody);
                 if(targetUrl && targetUrl !== 'javascript:void(0)') {
                     window.open(targetUrl, '_blank');
                 }
@@ -1286,48 +1302,95 @@
             return (match && match[2].length === 11) ? match[2] : null;
         }
 
-        // ================= DOWNLOAD LOGIC =================
+        // ================= DIRECT FORCE DOWNLOAD LOGIC =================
+        function getFileNameFromUrl(url, fallbackName) {
+            try {
+                var cleanUrl = url.split('?')[0].split('#')[0];
+                var parts = cleanUrl.split('/');
+                var lastPart = parts[parts.length - 1];
+                if (lastPart && lastPart.indexOf('.') > -1) {
+                    return decodeURIComponent(lastPart);
+                }
+            } catch (e) {}
+            return fallbackName;
+        }
+
         function handleActionClick(btn, id, fallbackUrl) {
             var card = btn.closest('.vip-card');
-            incrementView(card, id);
+            incrementView(id);
             var cat = card.getAttribute('data-category');
             var hiddenBody = card.querySelector('.hidden-post-body');
             var targetLink = findDownloadLink(hiddenBody) || fallbackUrl;
+            var rawTitle = (card.querySelector('.card-title') ? card.querySelector('.card-title').innerText.trim() : 'VIP-Media').replace(/[^a-zA-Z0-9_-]/g, '_');
 
             if (cat === 'PHOTO') {
                 var img = card.querySelector('.media-preview-box img');
-                if (img && img.src) {
-                    var highResPhoto = img.src.replace(/\/s\d+.*?\//, '/s0/');
-                    downloadDirectFile(highResPhoto, 'VIP-Photo.jpg');
-                    return;
-                }
+                var photoUrl = (img && img.src) ? img.src.replace(/\/s\d+.*?\//, '/s0/') : targetLink;
+                var fileName = getFileNameFromUrl(photoUrl, (rawTitle || 'VIP-Photo') + '.jpg');
+                downloadDirectFile(photoUrl, fileName, btn);
+                return;
             }
 
             if (cat === 'VIDEO') {
                 var videoEl = (hiddenBody ? hiddenBody.querySelector('video') : null) || card.querySelector('.media-preview-box video');
-                if (videoEl && videoEl.src) {
-                    downloadDirectFile(videoEl.src, 'VIP-Video.mp4');
-                    return;
-                }
+                var vidUrl = (videoEl && videoEl.src) ? videoEl.src : targetLink;
+                var vidName = getFileNameFromUrl(vidUrl, (rawTitle || 'VIP-Video') + '.mp4');
+                downloadDirectFile(vidUrl, vidName, btn);
+                return;
             }
 
             if (targetLink && targetLink !== 'javascript:void(0)') {
-                downloadDirectFile(targetLink, cat === 'FILE' ? 'VIP-File' : 'VIP-Download');
-            } else {
-                window.location.href = fallbackUrl;
+                var defaultExt = (cat === 'APP') ? '.apk' : '';
+                var defaultFileName = getFileNameFromUrl(targetLink, (rawTitle || 'VIP-File') + defaultExt);
+                downloadDirectFile(targetLink, defaultFileName, btn);
             }
         }
 
-        function downloadDirectFile(fileUrl, defaultName) {
+        function downloadDirectFile(fileUrl, defaultName, btn) {
             if (!fileUrl) return;
-            var a = document.createElement('a');
-            a.href = fileUrl;
-            a.target = '_blank';
-            a.setAttribute('download', defaultName);
-            a.setAttribute('rel', 'noopener noreferrer');
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(function() { a.remove(); }, 100);
+            var originalText = btn ? btn.innerText : 'DOWNLOAD';
+            if (btn) {
+                btn.innerText = 'DOWNLOADING...';
+                btn.disabled = true;
+            }
+
+            fetch(fileUrl, { mode: 'cors' })
+                .then(function(response) {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.blob();
+                })
+                .then(function(blob) {
+                    var blobUrl = window.URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = blobUrl;
+                    a.download = defaultName;
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function() {
+                        window.URL.revokeObjectURL(blobUrl);
+                        a.remove();
+                    }, 1000);
+                    if (btn) {
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                    }
+                })
+                .catch(function() {
+                    // Fallback if CORS blocks fetch
+                    var a = document.createElement('a');
+                    a.href = fileUrl;
+                    a.setAttribute('download', defaultName);
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function() { a.remove(); }, 200);
+                    if (btn) {
+                        btn.innerText = originalText;
+                        btn.disabled = false;
+                    }
+                });
         }
 
         function findDownloadLink(hiddenBody) {
@@ -1397,23 +1460,30 @@
             }
         }
 
-        // ================= REALTIME STATS =================
-        function incrementView(element, id) {
-            var cleanId = id.replace(/[^a-zA-Z0-9]/g, '');
-            db.ref('vip_posts/' + cleanId + '/views').transaction(function(c) { return (c || 0) + 1; });
+        // ================= REALTIME STATS (VIEWS, LIKES, COMMENTS, SHARES) =================
+        function incrementView(id) {
+            var cleanId = getCleanId(id);
+            if (!cleanId) return;
+            db.ref('vip_posts/' + cleanId + '/views').transaction(function(c) {
+                return (c || 0) + 1;
+            });
         }
 
         function toggleLike(btn, id) {
             var user = auth.currentUser;
-            if(!user) { alert("Please login to like!"); openAuthModal(); return; }
-            var cleanId = id.replace(/[^a-zA-Z0-9]/g, '');
+            if(!user) {
+                alert("Please login to like!");
+                openAuthModal();
+                return;
+            }
+            var cleanId = getCleanId(id);
             var userLikeRef = db.ref('vip_posts/' + cleanId + '/userLikes/' + user.uid);
             var postLikeRef = db.ref('vip_posts/' + cleanId + '/likes');
 
             userLikeRef.once('value', function(snap) {
                 if(snap.exists()) {
                     userLikeRef.remove();
-                    postLikeRef.transaction(function(c) { return (c > 0) ? c - 1 : 0; });
+                    postLikeRef.transaction(function(c) { return (c && c > 0) ? c - 1 : 0; });
                     btn.classList.remove('active-like');
                 } else {
                     userLikeRef.set(true);
@@ -1423,13 +1493,22 @@
             });
         }
 
-        function shareLink(title, url) {
+        function shareLink(title, url, id) {
+            var cleanId = getCleanId(id);
+            if (cleanId) {
+                db.ref('vip_posts/' + cleanId + '/shares').transaction(function(c) {
+                    return (c || 0) + 1;
+                });
+            }
+
             if (navigator.share) {
                 navigator.share({ title: title, url: url }).catch(function(){});
-            } else {
+            } else if (navigator.clipboard) {
                 navigator.clipboard.writeText(url).then(function() {
                     alert('Link copied to clipboard!');
                 }).catch(function() { prompt('Copy link:', url); });
+            } else {
+                prompt('Copy link:', url);
             }
         }
 
@@ -1476,7 +1555,10 @@
 
         // ================= COMMENTS SYSTEM =================
         function openCommentsModal(id) {
-            activeCommentPostId = id.replace(/[^a-zA-Z0-9]/g, '');
+            if (activeCommentPostId) {
+                db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
+            }
+            activeCommentPostId = getCleanId(id);
             var container = document.getElementById('commentListContainer');
             container.innerHTML = '<p style="text-align:center; padding-top:20px; color:var(--text-light); font-size:12px;">Loading comments...</p>';
             
@@ -1530,7 +1612,7 @@
             });
         }
 
-        // ================= AUTH ENGINE (DP IN FIREBASE STORAGE) =================
+        // ================= AUTH ENGINE =================
         auth.onAuthStateChanged(function(user) {
             var btn = document.getElementById('authTriggerBtn');
             var avatar = document.getElementById('auth-user-avatar');
@@ -1549,10 +1631,22 @@
                     var data = snap.val();
                     avatar.src = (data && data.profilePhotoURL) ? data.profilePhotoURL : 'https://via.placeholder.com/34?text=U';
                 });
+
+                // Update like highlight state on already loaded cards
+                document.querySelectorAll('.vip-card').forEach(function(card) {
+                    var cId = card.getAttribute('data-id');
+                    if (cId) {
+                        db.ref('vip_posts/' + cId + '/userLikes/' + user.uid).once('value', function(snap) {
+                            var likeBtn = card.querySelector('.like-btn');
+                            if (snap.exists() && likeBtn) likeBtn.classList.add('active-like');
+                        });
+                    }
+                });
             } else {
                 btn.style.display = 'inline-block';
                 avatar.style.display = 'none';
                 adminOption.style.display = 'none';
+                document.querySelectorAll('.like-btn').forEach(function(b) { b.classList.remove('active-like'); });
             }
         });
 
@@ -1694,13 +1788,14 @@
         }
         function openAboutModal() { document.getElementById('about-modal').style.display = 'flex'; }
 
-        function closeModal(e, id) { if(e.target.id === id) document.getElementById(id).style.display = 'none'; }
+        function closeModal(e, id) { if(e.target.id === id) closeModalDirect(id); }
         function closeModalDirect(id) { 
             var modal = document.getElementById(id);
             if(modal) modal.style.display = 'none';
             if(id === 'media-viewer-modal') document.getElementById('mediaModalBody').innerHTML = '';
             if(id === 'comment-modal' && activeCommentPostId) {
                 db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
+                activeCommentPostId = null;
             }
         }
 
