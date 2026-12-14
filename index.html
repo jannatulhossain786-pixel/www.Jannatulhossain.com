@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jannatul Hossain | Official Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --text-color: #f5f5f5;
+            --gold: #d4af37;
+            --gold-hover: #f3ce5e;
+            --border-color: #333333;
+        }
+
+        body.light-mode {
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+            --text-color: #1a1a1a;
+            --gold: #b8860b;
+            --gold-hover: #d4af37;
+            --border-color: #dddddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Tiro Devanagari Hindi', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .theme-btn {
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .theme-btn:hover {
+            background-color: var(--gold);
+            color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Cards Section */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 2px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--gold);
+            margin-top: 60px;
+        }
+
+        .owner-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            header { padding: 15px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Jannatul Hossain</div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light Mode</button>
+    </header>
+
+    <section class="hero">
+        <h1>स्वागत है आपकी अपनी वेबसाइट पर</h1>
+        <p>यहाँ आपको शायरी, ऐप्स, वीडियो और क्रिएटिव कंटेंट का बेहतरीन संग्रह मिलेगा।</p>
+        <a href="#explore" class="cta-btn">अभी देखें</a>
+    </section>
+
+    <div class="container" id="explore">
+        <h2 class="section-title">मुख्य सेक्शन</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>✍️ अल्फ़ाज़ आपके नाम</h3>
+                <p>आपके नाम की खास और दिल को छू लेने वाली शायरी और स्टेटस वीडियो।</p>
+                <a href="#" class="card-link">शायरी देखें →</a>
+            </div>
+            <div class="card">
+                <h3>📱 ऐप्स और टूल्स</h3>
+                <p>उपयोगी मोबाइल ऐप्स और APK फाइल्स सीधे डाउनलोड करें।</p>
+                <a href="#" class="card-link">डाउनलोड करें →</a>
+            </div>
+            <div class="card">
+                <h3>🎬 वीडियो और गैलरी</h3>
+                <p>लेटेस्ट वीडियो और चुनिंदा तस्वीरों का खास कलेक्शन।</p>
+                <a href="#" class="card-link">गैलरी खोलें →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 All Rights Reserved | www.Jannatulhossain.com</p>
+        <div class="owner-name">जन्नत उल हुसैन</div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                btn.innerText = '🌙 Dark Mode';
+            } else {
+                btn.innerText = '☀️ Light Mode';
+            }
+        }
+    </script>
+
+</body>
+</html>
