@@ -658,24 +658,15 @@
             <button class="search-submit-btn" onclick="searchVIP()">Search</button>
         </div>
 
-        <!-- VIP Image Slider -->
+        <!-- VIP Image Slider (No Default Old Banners) -->
         <div class="vip-slider-container" id="vipSlider">
-            <div class="vip-slider-wrapper" id="sliderWrapper">
-                <div class="vip-slide" onclick='filterMediaCategoryDirect("APP")'>
-                    <img alt="VIP Banner" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80" />
-                    <div class="vip-slide-caption">🔥 Exclusive Premium Releases &amp; Apps</div>
-                </div>
-                <div class="vip-slide" onclick='filterMediaCategoryDirect("VIDEO")'>
-                    <img alt="VIP Banner" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&auto=format&fit=crop&q=80" />
-                    <div class="vip-slide-caption">🎬 VIP 4K Ultra HD Videos Stream</div>
-                </div>
-            </div>
+            <div class="vip-slider-wrapper" id="sliderWrapper"></div>
             <button class="slider-btn prev" onclick="prevSlide()">&#10094;</button>
             <button class="slider-btn next" onclick="nextSlide()">&#10095;</button>
             <div class="slider-dots" id="sliderDots"></div>
         </div>
 
-        <!-- Dynamic Posts Grid (Media Hosted on Website URLs) -->
+        <!-- Dynamic Posts Grid -->
         <div class="main" id="Main">
             <div class="vip-grid" id="vipGrid"></div>
         </div>
@@ -694,7 +685,7 @@
                 <button class="admin-tab-btn" onclick='switchAdminTab("tabSlider")'>Slider Setup</button>
             </div>
 
-            <!-- Tab 1: Create VIP Post via Website URL -->
+            <!-- Tab 1: Create VIP Post -->
             <div id="adminTabPost">
                 <div class="auth-form-group">
                     <label>Content Title</label>
@@ -711,16 +702,16 @@
                 </div>
                 <div class="auth-form-group">
                     <label>Website Media / Preview URL (Photo, Video, or Thumbnail Link)</label>
-                    <input id="admPostMediaUrl" placeholder="https://yourwebsite.com/media/file.jpg" type="url" />
+                    <input id="admPostMediaUrl" placeholder="https://raw.githubusercontent.com/..." type="url" />
                 </div>
                 <div class="auth-form-group">
                     <label>Website Download / Target URL (Optional)</label>
-                    <input id="admPostLink" placeholder="https://yourwebsite.com/files/app.apk" type="url" />
+                    <input id="admPostLink" placeholder="https://raw.githubusercontent.com/..." type="url" />
                 </div>
                 <button class="btn-gold-action" id="admPublishBtn" onclick="publishAdminContent()">PUBLISH CONTENT</button>
             </div>
 
-            <!-- Tab 2: Manage Slider via Website URL -->
+            <!-- Tab 2: Manage Slider -->
             <div id="adminTabSlider" style="display:none;">
                 <div class="auth-form-group">
                     <label>Slide Title / Caption</label>
@@ -728,7 +719,7 @@
                 </div>
                 <div class="auth-form-group">
                     <label>Website Banner Image URL</label>
-                    <input id="admSliderImgUrl" placeholder="https://yourwebsite.com/images/banner.jpg" type="url" />
+                    <input id="admSliderImgUrl" placeholder="https://raw.githubusercontent.com/..." type="url" />
                 </div>
                 <div class="auth-form-group">
                     <label>Target URL (Optional)</label>
@@ -1029,34 +1020,58 @@
             yearSelect.appendChild(opt);
         }
 
-        // ================= SLIDER ENGINE =================
+        // ================= SLIDER ENGINE (NO OLD BANNER ON REFRESH) =================
         var currentSlideIndex = 0;
         var slideInterval = null;
 
+        function renderSliderData(data) {
+            var wrapper = document.getElementById('sliderWrapper');
+            var dots = document.getElementById('sliderDots');
+            var sliderBox = document.getElementById('vipSlider');
+            if (!wrapper || !dots) return;
+
+            wrapper.innerHTML = '';
+            dots.innerHTML = '';
+
+            if (!data) {
+                if (sliderBox) sliderBox.style.display = 'none';
+                return;
+            }
+
+            if (sliderBox) sliderBox.style.display = 'block';
+            var keys = Object.keys(data);
+            keys.forEach(function(k, idx) {
+                var item = data[k];
+                var slide = document.createElement('div');
+                slide.className = 'vip-slide';
+                slide.onclick = function() { if(item.url) window.open(item.url, '_blank'); };
+                slide.innerHTML = '<img src="' + item.imageUrl + '" alt="' + item.title + '" /><div class="vip-slide-caption">' + item.title + '</div>';
+                wrapper.appendChild(slide);
+
+                var dot = document.createElement('div');
+                dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+                dot.onclick = function() { showSlide(idx); };
+                dots.appendChild(dot);
+            });
+            currentSlideIndex = 0;
+            showSlide(0);
+            startSlideTimer();
+        }
+
         function initSlider() {
+            var cachedSlider = localStorage.getItem('vip_cached_slider');
+            if (cachedSlider) {
+                try { renderSliderData(JSON.parse(cachedSlider)); } catch (e) {}
+            }
+
             db.ref('vip_slider').on('value', function(snap) {
                 var data = snap.val();
                 if (data) {
-                    var wrapper = document.getElementById('sliderWrapper');
-                    var dots = document.getElementById('sliderDots');
-                    wrapper.innerHTML = '';
-                    dots.innerHTML = '';
-                    var keys = Object.keys(data);
-                    keys.forEach(function(k, idx) {
-                        var item = data[k];
-                        var slide = document.createElement('div');
-                        slide.className = 'vip-slide';
-                        slide.onclick = function() { if(item.url) window.open(item.url, '_blank'); };
-                        slide.innerHTML = '<img src="' + item.imageUrl + '" alt="' + item.title + '" /><div class="vip-slide-caption">' + item.title + '</div>';
-                        wrapper.appendChild(slide);
-
-                        var dot = document.createElement('div');
-                        dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
-                        dot.onclick = function() { showSlide(idx); };
-                        dots.appendChild(dot);
-                    });
-                    currentSlideIndex = 0;
-                    startSlideTimer();
+                    localStorage.setItem('vip_cached_slider', JSON.stringify(data));
+                    renderSliderData(data);
+                } else {
+                    localStorage.removeItem('vip_cached_slider');
+                    renderSliderData(null);
                 }
             });
         }
@@ -1377,7 +1392,6 @@
                     }
                 })
                 .catch(function() {
-                    // Fallback if CORS blocks fetch
                     var a = document.createElement('a');
                     a.href = fileUrl;
                     a.setAttribute('download', defaultName);
@@ -1460,7 +1474,7 @@
             }
         }
 
-        // ================= REALTIME STATS (VIEWS, LIKES, COMMENTS, SHARES) =================
+        // ================= REALTIME STATS =================
         function incrementView(id) {
             var cleanId = getCleanId(id);
             if (!cleanId) return;
@@ -1632,7 +1646,6 @@
                     avatar.src = (data && data.profilePhotoURL) ? data.profilePhotoURL : 'https://via.placeholder.com/34?text=U';
                 });
 
-                // Update like highlight state on already loaded cards
                 document.querySelectorAll('.vip-card').forEach(function(card) {
                     var cId = card.getAttribute('data-id');
                     if (cId) {
