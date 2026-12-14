@@ -94,7 +94,6 @@
         }
         .header-nav a:hover { color: var(--gold-light); }
 
-        /* Mobile View Fix: Hide redundant top text links so VIP Login & Profile always show */
         @media (max-width: 650px) {
             .header-nav a.desktop-only-link {
                 display: none !important;
@@ -671,13 +670,13 @@
             <div class="slider-dots" id="sliderDots"></div>
         </div>
 
-        <!-- Dynamic Posts Grid (Loaded from Firebase) -->
+        <!-- Dynamic Posts Grid (Media Hosted on Website URLs) -->
         <div class="main" id="Main">
             <div class="vip-grid" id="vipGrid"></div>
         </div>
     </div>
 
-    <!-- Admin Modal -->
+    <!-- Admin Modal (Zero Firebase Storage Usage for Media) -->
     <div class="vip-modal-overlay" id="admin-modal" onclick='closeModal(event, "admin-modal")'>
         <div class="vip-modal-box" onclick="event.stopPropagation()">
             <div class="modal-head">
@@ -690,47 +689,45 @@
                 <button class="admin-tab-btn" onclick='switchAdminTab("tabSlider")'>Slider Setup</button>
             </div>
 
-            <!-- Tab 1: Create VIP Post -->
+            <!-- Tab 1: Create VIP Post via Website URL -->
             <div id="adminTabPost">
                 <div class="auth-form-group">
                     <label>Content Title</label>
                     <input id="admPostTitle" placeholder="e.g. VIP Mod App v2.0" type="text" />
                 </div>
-                <div class="row-2-input">
-                    <div class="auth-form-group" style="flex:1;">
-                        <label>Category</label>
-                        <select id="admPostCategory">
-                            <option value="APP">APP</option>
-                            <option value="VIDEO">VIDEO</option>
-                            <option value="PHOTO">PHOTO</option>
-                            <option value="FILE">FILE</option>
-                        </select>
-                    </div>
-                    <div class="auth-form-group" style="flex:1;">
-                        <label>Target Download / Stream Link (Optional)</label>
-                        <input id="admPostLink" placeholder="https://..." type="url" />
-                    </div>
+                <div class="auth-form-group">
+                    <label>Category</label>
+                    <select id="admPostCategory">
+                        <option value="APP">APP</option>
+                        <option value="VIDEO">VIDEO</option>
+                        <option value="PHOTO">PHOTO</option>
+                        <option value="FILE">FILE</option>
+                    </select>
                 </div>
                 <div class="auth-form-group">
-                    <label>Upload Media / Document File</label>
-                    <input accept="*/*" id="admPostMediaFile" type="file" />
+                    <label>Website Media / Preview URL (Photo, Video, or Thumbnail Link)</label>
+                    <input id="admPostMediaUrl" placeholder="https://yourwebsite.com/media/file.jpg" type="url" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Website Download / Target URL (Optional)</label>
+                    <input id="admPostLink" placeholder="https://yourwebsite.com/files/app.apk" type="url" />
                 </div>
                 <button class="btn-gold-action" id="admPublishBtn" onclick="publishAdminContent()">PUBLISH CONTENT</button>
             </div>
 
-            <!-- Tab 2: Manage Slider -->
+            <!-- Tab 2: Manage Slider via Website URL -->
             <div id="adminTabSlider" style="display:none;">
                 <div class="auth-form-group">
                     <label>Slide Title / Caption</label>
                     <input id="admSliderTitle" placeholder="e.g. Mega Summer VIP Event" type="text" />
                 </div>
                 <div class="auth-form-group">
-                    <label>Target URL (Optional)</label>
-                    <input id="admSliderUrl" placeholder="https://..." type="url" />
+                    <label>Website Banner Image URL</label>
+                    <input id="admSliderImgUrl" placeholder="https://yourwebsite.com/images/banner.jpg" type="url" />
                 </div>
                 <div class="auth-form-group">
-                    <label>Banner Image File</label>
-                    <input accept="image/*" id="admSliderFile" type="file" />
+                    <label>Target URL (Optional)</label>
+                    <input id="admSliderUrl" placeholder="https://..." type="url" />
                 </div>
                 <button class="btn-gold-action" id="admSliderSaveBtn" onclick="saveAdminSlider()">ADD TO SLIDER</button>
             </div>
@@ -1078,7 +1075,7 @@
             slideInterval = setInterval(nextSlide, 4500);
         }
 
-        // ================= ADMIN DASHBOARD =================
+        // ================= ADMIN DASHBOARD (WEBSITE HOSTED MEDIA URLS) =================
         function openAdminDashboard() {
             document.getElementById('userMenuDropdown').style.display = 'none';
             document.getElementById('admin-modal').style.display = 'flex';
@@ -1100,32 +1097,30 @@
         function publishAdminContent() {
             var title = document.getElementById('admPostTitle').value.trim();
             var category = document.getElementById('admPostCategory').value;
+            var mediaUrl = document.getElementById('admPostMediaUrl').value.trim();
             var link = document.getElementById('admPostLink').value.trim();
-            var file = document.getElementById('admPostMediaFile').files[0];
             var btn = document.getElementById('admPublishBtn');
 
-            if(!title || !file) { alert('Title and Media File are required!'); return; }
+            if(!title || (!mediaUrl && !link)) { alert('Title and Website Media/Download URL are required!'); return; }
             btn.innerText = 'Publishing...'; btn.disabled = true;
 
-            var fileRef = storage.ref('admin_uploads/' + Date.now() + '_' + file.name);
-            fileRef.put(file).then(function(snapshot) {
-                return snapshot.ref.getDownloadURL();
-            }).then(function(mediaUrl) {
-                var newPostRef = db.ref('vip_dynamic_posts').push();
-                return newPostRef.set({
-                    title: title,
-                    category: category,
-                    mediaUrl: mediaUrl,
-                    downloadLink: link || mediaUrl,
-                    createdAt: firebase.database.ServerValue.TIMESTAMP
-                });
+            var finalMedia = mediaUrl || link;
+            var finalDownload = link || mediaUrl;
+
+            var newPostRef = db.ref('vip_dynamic_posts').push();
+            newPostRef.set({
+                title: title,
+                category: category,
+                mediaUrl: finalMedia,
+                downloadLink: finalDownload,
+                createdAt: firebase.database.ServerValue.TIMESTAMP
             }).then(function() {
                 btn.innerText = 'PUBLISH CONTENT'; btn.disabled = false;
                 alert('VIP Content Published Successfully!');
                 closeModalDirect('admin-modal');
                 document.getElementById('admPostTitle').value = '';
+                document.getElementById('admPostMediaUrl').value = '';
                 document.getElementById('admPostLink').value = '';
-                document.getElementById('admPostMediaFile').value = '';
             }).catch(function(err) {
                 btn.innerText = 'PUBLISH CONTENT'; btn.disabled = false;
                 alert(err.message);
@@ -1134,29 +1129,24 @@
 
         function saveAdminSlider() {
             var title = document.getElementById('admSliderTitle').value.trim();
+            var imgUrl = document.getElementById('admSliderImgUrl').value.trim();
             var url = document.getElementById('admSliderUrl').value.trim();
-            var file = document.getElementById('admSliderFile').files[0];
             var btn = document.getElementById('admSliderSaveBtn');
 
-            if(!title || !file) { alert('Slider title and image required!'); return; }
+            if(!title || !imgUrl) { alert('Slider title and Website Image URL required!'); return; }
             btn.innerText = 'Saving Slider...'; btn.disabled = true;
 
-            var slideRef = storage.ref('slider_images/' + Date.now() + '_' + file.name);
-            slideRef.put(file).then(function(snapshot) {
-                return snapshot.ref.getDownloadURL();
-            }).then(function(imgUrl) {
-                return db.ref('vip_slider').push().set({
-                    title: title,
-                    url: url,
-                    imageUrl: imgUrl
-                });
+            db.ref('vip_slider').push().set({
+                title: title,
+                url: url,
+                imageUrl: imgUrl
             }).then(function() {
                 btn.innerText = 'ADD TO SLIDER'; btn.disabled = false;
                 alert('Slide Added Successfully!');
                 closeModalDirect('admin-modal');
                 document.getElementById('admSliderTitle').value = '';
+                document.getElementById('admSliderImgUrl').value = '';
                 document.getElementById('admSliderUrl').value = '';
-                document.getElementById('admSliderFile').value = '';
             }).catch(function(err) {
                 btn.innerText = 'ADD TO SLIDER'; btn.disabled = false;
                 alert(err.message);
@@ -1264,16 +1254,16 @@
 
                 if (iframe && iframe.src) {
                     body.innerHTML = '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;"><iframe src="' + iframe.src + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
-                } else if (videoSrc) {
-                    body.innerHTML = '<video src="' + videoSrc + '" controls autoplay playsinline style="width:100%; max-height:65vh; border-radius:10px; background:#000; outline:none;"></video>';
-                } else if (rawLink && (rawLink.includes('youtube.com') || rawLink.includes('youtu.be'))) {
-                    var yId = extractYouTubeID(rawLink);
+                } else if (videoSrc && (videoSrc.includes('youtube.com') || videoSrc.includes('youtu.be'))) {
+                    var yId = extractYouTubeID(videoSrc);
                     if (yId) {
                         body.innerHTML = '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;"><iframe src="https://www.youtube.com/embed/' + yId + '?autoplay=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
                     } else {
-                        window.open(rawLink, '_blank');
+                        window.open(videoSrc, '_blank');
                         return;
                     }
+                } else if (videoSrc) {
+                    body.innerHTML = '<video src="' + videoSrc + '" controls autoplay playsinline style="width:100%; max-height:65vh; border-radius:10px; background:#000; outline:none;"></video>';
                 } else if (rawLink) {
                     body.innerHTML = '<video src="' + rawLink + '" controls autoplay playsinline style="width:100%; max-height:65vh; border-radius:10px; background:#000; outline:none;"></video>';
                 } else {
@@ -1345,7 +1335,7 @@
             var anchors = hiddenBody.querySelectorAll('a');
             for (var i = 0; i < anchors.length; i++) {
                 var href = anchors[i].href;
-                if (href && (href.includes('drive.google.com') || href.includes('mediafire.com') || href.includes('mega.nz') || href.includes('.apk') || href.includes('.zip') || href.includes('.pdf') || href.includes('.mp4') || href.includes('firebasestorage') || href.includes('download') || href.includes('t.me') || href.includes('youtube.com') || href.includes('youtu.be'))) {
+                if (href && href !== 'javascript:void(0)') {
                     return href;
                 }
             }
@@ -1540,7 +1530,7 @@
             });
         }
 
-        // ================= AUTH ENGINE =================
+        // ================= AUTH ENGINE (DP IN FIREBASE STORAGE) =================
         auth.onAuthStateChanged(function(user) {
             var btn = document.getElementById('authTriggerBtn');
             var avatar = document.getElementById('auth-user-avatar');
@@ -1619,14 +1609,14 @@
                         return snap.ref.getDownloadURL();
                     }).then(function(url) {
                         return db.ref('users/' + uid).set({
-                            firstName: fname, surname: sname, email: email, password: pass,
+                            firstName: fname, surname: sname, email: email,
                             dob: day + ' ' + month + ' ' + year, gender: gender,
                             profilePhotoURL: url, createdAt: firebase.database.ServerValue.TIMESTAMP
                         });
                     });
                 } else {
                     return db.ref('users/' + uid).set({
-                        firstName: fname, surname: sname, email: email, password: pass,
+                        firstName: fname, surname: sname, email: email,
                         dob: day + ' ' + month + ' ' + year, gender: gender,
                         profilePhotoURL: 'https://via.placeholder.com/70?text=VIP', createdAt: firebase.database.ServerValue.TIMESTAMP
                     });
@@ -1653,8 +1643,6 @@
             var user = auth.currentUser;
             user.reauthenticateWithCredential(cred).then(function() {
                 return user.updatePassword(newPass);
-            }).then(function() {
-                return db.ref('users/' + user.uid).update({ password: newPass });
             }).then(function() {
                 btn.innerText = "UPDATE PASSWORD"; btn.disabled = false;
                 closeModalDirect('auth-modal');
