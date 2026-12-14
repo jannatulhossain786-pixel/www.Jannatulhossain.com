@@ -87,4 +87,1515 @@
         .header-nav a:hover { color: var(--gold-light); }
 
         .theme-toggle-btn {
-            background: var(--card-
+            background: var(--card-dark);
+            border: 1px solid var(--card-border);
+            color: var(--text-gold);
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-btn-gold {
+            background: var(--gold-gradient);
+            color: #0a0b0e;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #auth-user-avatar {
+            width: 34px; height: 34px; border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            object-fit: cover; cursor: pointer; display: none;
+        }
+
+        .container { max-width: 800px; margin: 20px auto 80px; padding: 0 14px; position: relative; }
+
+        .vip-filter-nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-tab {
+            font-family: 'Cinzel', serif;
+            padding: 8px 16px;
+            background: var(--card-dark);
+            border: 1px solid var(--card-border);
+            color: var(--text-light);
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .filter-tab.active {
+            background: var(--gold-gradient);
+            color: #0a0b0e;
+            border-color: transparent;
+            box-shadow: var(--gold-glow);
+        }
+
+        /* Search Bar */
+        .vip-search-box {
+            max-width: 100%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            background: var(--card-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 25px;
+            padding: 3px 6px 3px 16px;
+        }
+        .vip-search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            outline: none;
+            font-size: 13px;
+            padding: 8px 0;
+        }
+        .search-action-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold-primary);
+            font-size: 15px;
+            cursor: pointer;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .search-action-btn:hover { color: var(--gold-light); }
+        .search-submit-btn {
+            background: var(--gold-gradient);
+            color: #0a0b0e;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 18px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: 4px;
+        }
+
+        /* Image Slider */
+        .vip-slider-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin-bottom: 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--gold-glow);
+            background: #000;
+        }
+        @media (min-width: 600px) {
+            .vip-slider-container { height: 260px; }
+        }
+        .vip-slider-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        .vip-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+        .vip-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .vip-slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 12px 10px;
+            background: linear-gradient(transparent, rgba(10, 11, 14, 0.95));
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+        }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10, 11, 14, 0.7);
+            border: 1px solid var(--card-border);
+            color: var(--gold-primary);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            font-weight: bold;
+            user-select: none;
+        }
+        .slider-btn.prev { left: 10px; }
+        .slider-btn.next { right: 10px; }
+        .slider-dots {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+        }
+        .slider-dot.active {
+            background: var(--gold-primary);
+            width: 16px;
+            border-radius: 4px;
+        }
+
+        .vip-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 600px) {
+            .vip-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+        }
+
+        .vip-card {
+            background: var(--card-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .media-preview-box {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #06070a;
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .media-preview-box img, .media-preview-box video { width: 100%; height: 100%; object-fit: cover; }
+        
+        .play-overlay-icon {
+            position: absolute;
+            font-size: 20px;
+            color: #fff;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold-primary);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .badge-type {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(10, 11, 14, 0.9);
+            border: 1px solid var(--card-border);
+            color: var(--gold-light);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            z-index: 4;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .card-meta {
+            font-size: 11px;
+            color: var(--text-gold);
+            margin-bottom: 12px;
+        }
+
+        .btn-gold-action {
+            width: 100%;
+            padding: 11px 0;
+            background: var(--gold-gradient);
+            color: #0a0b0e !important;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            display: block;
+            text-align: center;
+        }
+
+        .vip-stats-row {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .vip-stat { cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .vip-stat.active-like { color: #ff4757; font-weight: 700; }
+
+        /* Modals */
+        .vip-modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .vip-modal-box {
+            background: var(--card-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            width: 100%; max-width: 500px;
+            padding: 20px;
+            position: relative;
+            box-shadow: var(--gold-glow);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-head {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .modal-title { font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold-light); }
+        .modal-close { font-size: 24px; cursor: pointer; color: var(--text-light); line-height: 1; }
+
+        /* Social Link Styling */
+        .social-link-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .social-link-item:hover { border-color: var(--gold-primary); color: var(--gold-light); }
+        .social-link-item svg, .social-link-item img { width: 22px; height: 22px; fill: currentColor; object-fit: contain; }
+
+        .add-link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border: 1px dashed var(--gold-primary);
+            border-radius: 10px;
+            color: var(--gold-primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            background: transparent;
+            width: 100%;
+        }
+
+        /* Forms */
+        .auth-form-group { margin-bottom: 12px; text-align: left; }
+        .auth-form-group label { display: block; font-size: 11px; color: var(--gold-light); margin-bottom: 4px; font-weight: 600; }
+        .auth-form-group input, .auth-form-group select, .auth-form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-main);
+            outline: none;
+            font-size: 13px;
+        }
+        .row-2-input { display: flex; gap: 8px; }
+        .gender-box-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
+        .gender-radio { flex: 1; background: var(--input-bg); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+        /* Comment list styles */
+        .cm-user-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+        .cm-user-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold-primary); }
+        .cm-user-content { background: var(--input-bg); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 8px 12px; flex: 1; }
+        .cm-user-name { font-size: 11px; font-weight: 700; color: var(--gold-light); margin-bottom: 2px; }
+        .cm-user-text { font-size: 12px; color: var(--text-main); }
+
+        /* Dropdown Menu */
+        .user-dropdown-menu {
+            position: fixed; top: 62px; right: 16px;
+            background: var(--card-dark); border: 1px solid var(--card-border);
+            border-radius: 10px; width: 190px; display: none; z-index: 1001;
+            box-shadow: var(--gold-glow); overflow: hidden;
+        }
+        .user-dropdown-item { padding: 10px 14px; font-size: 12px; color: var(--text-main); cursor: pointer; border-bottom: 1px solid var(--border-subtle); }
+        .user-dropdown-item:hover { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); }
+        .user-dropdown-item:last-child { border: none; }
+
+        /* Admin Tabs */
+        .admin-nav-tabs { display: flex; gap: 6px; margin-bottom: 15px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+        .admin-tab-btn { flex: 1; padding: 7px; background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--text-light); font-size: 11px; font-weight: 700; border-radius: 6px; cursor: pointer; }
+        .admin-tab-btn.active { background: var(--gold-gradient); color: #0a0b0e; border-color: transparent; }
+
+        /* Bottom Nav */
+        .vip-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 11, 14, 0.98);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 4px;
+            z-index: 999;
+        }
+        body.light-mode .vip-bottom-nav { background: rgba(255, 255, 255, 0.98); }
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-light);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .bottom-nav-item span.icon { font-size: 16px; }
+        .bottom-nav-item:hover, .bottom-nav-item.active { color: var(--gold-primary); }
+
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 24px 16px;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 50px;
+            background: var(--card-dark);
+        }
+        .footer-brand { font-family: 'Cinzel', serif; font-size: 18px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+        .footer-copy { font-size: 11px; color: var(--text-light); }
+        .footer-credit { font-size: 12px; color: var(--gold-light); font-weight: 700; margin-top: 6px; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="vip-brand" onclick="refreshHomePage()">JANNATUL HOSSAIN</div>
+        <div class="header-nav">
+            <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleThemeMode()">&#9728; / 🌙</button>
+            <a onclick="refreshHomePage()">Home</a>
+            <a onclick="openAboutModal()">About</a>
+            <a onclick="openContactModal()">Contact</a>
+            <div class="auth-btn-gold" id="authTriggerBtn" onclick="openAuthModal()">VIP LOGIN</div>
+            <img alt="VIP User" id="auth-user-avatar" onclick="toggleUserDropdown()" src="" />
+        </div>
+    </header>
+
+    <!-- User Dropdown -->
+    <div class="user-dropdown-menu" id="userMenuDropdown">
+        <div class="user-dropdown-item" id="adminDashboardLink" onclick="openAdminDashboard()" style="display:none; color:var(--gold-light); font-weight:700;">&#9889; Admin Panel</div>
+        <div class="user-dropdown-item" onclick="openUpdatePassword()">Update Password</div>
+        <div class="user-dropdown-item" onclick="resetPasswordPrompt()">Forgot Password</div>
+        <div class="user-dropdown-item" onclick="handleLogout()" style="color:#ff4757; font-weight:700;">Log Out</div>
+    </div>
+
+    <div class="container">
+        <div class="vip-filter-nav">
+            <button class="filter-tab active" onclick='filterMediaCategory("ALL", this)'>ALL</button>
+            <button class="filter-tab" onclick='filterMediaCategory("APP", this)'>APP</button>
+            <button class="filter-tab" onclick='filterMediaCategory("VIDEO", this)'>VIDEO</button>
+            <button class="filter-tab" onclick='filterMediaCategory("PHOTO", this)'>PHOTO</button>
+        </div>
+
+        <!-- VIP Search Box -->
+        <div class="vip-search-box">
+            <input id="searchInput" onkeyup="searchVIP()" placeholder="Search VIP content..." type="text" />
+            <button class="search-action-btn" id="voiceSearchBtn" onclick="startVoiceSearch()" title="Voice Search">🎤</button>
+            <button class="search-submit-btn" onclick="searchVIP()">Search</button>
+        </div>
+
+        <!-- VIP Image Slider -->
+        <div class="vip-slider-container" id="vipSlider">
+            <div class="vip-slider-wrapper" id="sliderWrapper">
+                <div class="vip-slide" onclick='filterMediaCategoryDirect("APP")'>
+                    <img alt="VIP Banner" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80" />
+                    <div class="vip-slide-caption">🔥 Exclusive Premium Releases &amp; Apps</div>
+                </div>
+                <div class="vip-slide" onclick='filterMediaCategoryDirect("VIDEO")'>
+                    <img alt="VIP Banner" src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&auto=format&fit=crop&q=80" />
+                    <div class="vip-slide-caption">🎬 VIP 4K Ultra HD Videos Stream</div>
+                </div>
+            </div>
+            <button class="slider-btn prev" onclick="prevSlide()">&#10094;</button>
+            <button class="slider-btn next" onclick="nextSlide()">&#10095;</button>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+
+        <!-- Dynamic Posts Grid (Loaded from Firebase) -->
+        <div class="main" id="Main">
+            <div class="vip-grid" id="vipGrid"></div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="vip-modal-overlay" id="admin-modal" onclick='closeModal(event, "admin-modal")'>
+        <div class="vip-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <span class="modal-title">VIP Creator Studio (Admin)</span>
+                <span class="modal-close" onclick='closeModalDirect("admin-modal")'>&#215;</span>
+            </div>
+            
+            <div class="admin-nav-tabs">
+                <button class="admin-tab-btn active" onclick='switchAdminTab("tabPost")'>Create Post</button>
+                <button class="admin-tab-btn" onclick='switchAdminTab("tabSlider")'>Slider Setup</button>
+            </div>
+
+            <!-- Tab 1: Create VIP Post -->
+            <div id="adminTabPost">
+                <div class="auth-form-group">
+                    <label>Content Title</label>
+                    <input id="admPostTitle" placeholder="e.g. VIP Mod App v2.0" type="text" />
+                </div>
+                <div class="row-2-input">
+                    <div class="auth-form-group" style="flex:1;">
+                        <label>Category</label>
+                        <select id="admPostCategory">
+                            <option value="APP">APP</option>
+                            <option value="VIDEO">VIDEO</option>
+                            <option value="PHOTO">PHOTO</option>
+                        </select>
+                    </div>
+                    <div class="auth-form-group" style="flex:1;">
+                        <label>Target Download / Stream Link (Optional)</label>
+                        <input id="admPostLink" placeholder="https://..." type="url" />
+                    </div>
+                </div>
+                <div class="auth-form-group">
+                    <label>Upload Media File / Banner Image</label>
+                    <input accept="image/*,video/*" id="admPostMediaFile" type="file" />
+                </div>
+                <button class="btn-gold-action" id="admPublishBtn" onclick="publishAdminContent()">PUBLISH CONTENT</button>
+            </div>
+
+            <!-- Tab 2: Manage Slider -->
+            <div id="adminTabSlider" style="display:none;">
+                <div class="auth-form-group">
+                    <label>Slide Title / Caption</label>
+                    <input id="admSliderTitle" placeholder="e.g. Mega Summer VIP Event" type="text" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Target URL (Optional)</label>
+                    <input id="admSliderUrl" placeholder="https://..." type="url" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Banner Image File</label>
+                    <input accept="image/*" id="admSliderFile" type="file" />
+                </div>
+                <button class="btn-gold-action" id="admSliderSaveBtn" onclick="saveAdminSlider()">ADD TO SLIDER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="vip-modal-overlay" id="auth-modal" onclick='closeModal(event, "auth-modal")'>
+        <div class="vip-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <span class="modal-title" id="authModalTitle">VIP Portal Access</span>
+                <span class="modal-close" onclick='closeModalDirect("auth-modal")'>&#215;</span>
+            </div>
+            
+            <div id="vipLoginView">
+                <div class="auth-form-group">
+                    <label>Email Address</label>
+                    <input id="vipLogEmail" placeholder="Enter your email" type="email" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Password</label>
+                    <input id="vipLogPass" placeholder="Enter password" type="password" />
+                </div>
+                <button class="btn-gold-action" id="loginSubmitBtn" onclick="handleVIPLogin()" style="margin-top:10px;">LOG IN</button>
+                <div style="text-align:center; margin-top:12px;">
+                    <a onclick="resetPasswordPrompt()" style="font-size:11px; color:var(--gold-primary); cursor:pointer;">Forgot Password?</a>
+                </div>
+                <p style="font-size:12px; margin-top:14px; color:var(--text-light); text-align:center;">
+                    Don&#39;t have VIP Pass? <a onclick="toggleAuthView(true)" style="color:var(--gold-primary); font-weight:700; cursor:pointer;">Register Now</a>
+                </p>
+            </div>
+
+            <div id="vipSignupView" style="display:none;">
+                <div style="text-align: center; margin-bottom: 12px;">
+                    <img alt="Preview" id="signupPhotoPreview" src="https://via.placeholder.com/70?text=Photo" style="width:70px; height:70px; border-radius:50%; object-fit:cover; border:2px solid var(--gold-primary); margin-bottom:6px;" />
+                    <input accept="image/*" id="signupPhotoInput" onchange="previewUserPhoto(event)" style="display: none;" type="file" />
+                    <br /><label for="signupPhotoInput" style="color:var(--gold-primary); cursor:pointer; font-size:11px; font-weight:700;">Choose Profile Photo</label>
+                </div>
+                <div class="row-2-input">
+                    <div class="auth-form-group" style="flex:1;"><label>First Name</label><input id="regFname" placeholder="First name" type="text" /></div>
+                    <div class="auth-form-group" style="flex:1;"><label>Surname</label><input id="regSname" placeholder="Surname" type="text" /></div>
+                </div>
+                <div class="row-2-input">
+                    <div class="auth-form-group" style="flex:1;">
+                        <label>Birth Date</label>
+                        <select id="dobDay"></select>
+                    </div>
+                    <div class="auth-form-group" style="flex:1;">
+                        <label>Month</label>
+                        <select id="dobMonth">
+                            <option value="Jan">Jan</option><option value="Feb">Feb</option>
+                            <option value="Mar">Mar</option><option value="Apr">Apr</option>
+                            <option value="May">May</option><option value="Jun">Jun</option>
+                            <option value="Jul">Jul</option><option value="Aug">Aug</option>
+                            <option value="Sep">Sep</option><option value="Oct">Oct</option>
+                            <option value="Nov">Nov</option><option selected="selected" value="Dec">Dec</option>
+                        </select>
+                    </div>
+                    <div class="auth-form-group" style="flex:1;">
+                        <label>Year</label>
+                        <select id="dobYear"></select>
+                    </div>
+                </div>
+                <div class="gender-box-wrap">
+                    <div class="gender-radio">
+                        <label for="gFemale">Female</label>
+                        <input id="gFemale" name="gender" type="radio" value="Female" />
+                    </div>
+                    <div class="gender-radio">
+                        <label for="gMale">Male</label>
+                        <input checked="checked" id="gMale" name="gender" type="radio" value="Male" />
+                    </div>
+                </div>
+                <div class="auth-form-group"><label>Email Address</label><input id="regEmail" placeholder="Email address" type="email" /></div>
+                <div class="auth-form-group"><label>Password</label><input id="regPass" placeholder="New password" type="password" /></div>
+                <button class="btn-gold-action" id="signupSubmitBtn" onclick="handleVIPRegister()" style="margin-top:10px;">CREATE VIP ACCOUNT</button>
+                <p style="font-size:12px; margin-top:14px; color:var(--text-light); text-align:center;">
+                    Already registered? <a onclick="toggleAuthView(false)" style="color:var(--gold-primary); font-weight:700; cursor:pointer;">Log In</a>
+                </p>
+            </div>
+
+            <div id="vipUpdateView" style="display:none;">
+                <div class="auth-form-group"><label>Email Address</label><input id="updEmail" placeholder="Email address" type="email" /></div>
+                <div class="auth-form-group"><label>Current Password</label><input id="updOldPass" placeholder="Current password" type="password" /></div>
+                <div class="auth-form-group"><label>New Password</label><input id="updNewPass" placeholder="New password" type="password" /></div>
+                <button class="btn-gold-action" id="updateSubmitBtn" onclick="handlePasswordUpdate()" style="margin-top:10px;">UPDATE PASSWORD</button>
+                <p style="font-size:12px; margin-top:14px; color:var(--text-light); text-align:center;">
+                    <a onclick="toggleAuthView(false)" style="color:var(--gold-primary); font-weight:700; cursor:pointer;">Back to Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="vip-modal-overlay" id="contact-modal" onclick='closeModal(event, "contact-modal")'>
+        <div class="vip-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <span class="modal-title">Official Social Connect</span>
+                <span class="modal-close" onclick='closeModalDirect("contact-modal")'>&#215;</span>
+            </div>
+            <div id="socialLinksContainer">
+                <a class="social-link-item" href="https://t.me/Jannatul0786" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                    Telegram Channel
+                </a>
+                <a class="social-link-item" href="https://instagram.com/sk.jannatul.rock?igsh=NmYydWU0bjZycXQ=" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram Profile
+                </a>
+                <a class="social-link-item" href="https://youtube.com/@bgmilover4254" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    YouTube Channel
+                </a>
+                <a class="social-link-item" href="https://www.facebook.com/share/1EuEJ5eSoj/" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook Page
+                </a>
+            </div>
+
+            <button class="add-link-btn" onclick="toggleAddLinkForm()">+ Add Platform Link</button>
+
+            <div id="addLinkFormBox" style="display:none; margin-top:14px; border-top:1px solid var(--border-subtle); padding-top:12px;">
+                <div class="auth-form-group"><label>Platform Name</label><input id="customLinkName" placeholder="Name" type="text" /></div>
+                <div class="auth-form-group"><label>Platform Logo URL (Optional)</label><input id="customLinkLogo" placeholder="https://..." type="url" /></div>
+                <div class="auth-form-group"><label>Profile URL</label><input id="customLinkUrl" placeholder="https://..." type="url" /></div>
+                <button class="btn-gold-action" onclick="saveCustomSocialLink()">SAVE LINK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="vip-modal-overlay" id="about-modal" onclick='closeModal(event, "about-modal")'>
+        <div class="vip-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <span class="modal-title">Official VIP Info</span>
+                <span class="modal-close" onclick='closeModalDirect("about-modal")'>&#215;</span>
+            </div>
+            <div style="font-size:13px; line-height:2; color:var(--text-light); text-align:left;">
+                <p><b style="color:var(--gold-primary);">Owner Name:</b> Jannatul Hossain</p>
+                <p><b style="color:var(--gold-primary);">Address:</b> Bhabanipur</p>
+                <p><b style="color:var(--gold-primary);">Postal Code:</b> 732140</p>
+                <p><b style="color:var(--gold-primary);">Mobile:</b> +91 8447492559 / +91 7864895515</p>
+                <p><b style="color:var(--gold-primary);">Email:</b> jannatulhossain786@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Viewer Modal -->
+    <div class="vip-modal-overlay" id="media-viewer-modal" onclick='closeModal(event, "media-viewer-modal")'>
+        <div class="vip-modal-box" onclick="event.stopPropagation()" style="text-align:center;">
+            <div class="modal-head">
+                <span class="modal-title" id="mediaModalTitle">Preview</span>
+                <span class="modal-close" onclick='closeModalDirect("media-viewer-modal")'>&#215;</span>
+            </div>
+            <div id="mediaModalBody" style="margin-bottom:12px;"></div>
+        </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div class="vip-modal-overlay" id="comment-modal" onclick='closeModal(event, "comment-modal")'>
+        <div class="vip-modal-box" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <span class="modal-title">VIP Discussion</span>
+                <span class="modal-close" onclick='closeModalDirect("comment-modal")'>&#215;</span>
+            </div>
+            <div id="commentListContainer" style="min-height:140px; max-height:240px; overflow-y:auto; margin-bottom:12px;"></div>
+            <div style="display:flex; gap:8px;">
+                <input id="commentInput" placeholder="Write a comment..." style="flex:1; padding:10px 14px; background:var(--input-bg); border:1px solid var(--card-border); border-radius:20px; color:var(--text-main); outline:none; font-size:12px;" type="text" />
+                <button onclick="submitRealComment()" style="background:var(--gold-gradient); color:#0a0b0e; border:none; padding:0 16px; border-radius:20px; font-weight:700; cursor:pointer;">POST</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Bottom Navigation -->
+    <div class="vip-bottom-nav">
+        <div class="bottom-nav-item" onclick="refreshHomePage()">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </div>
+        <div class="bottom-nav-item" onclick="openAboutModal()">
+            <span class="icon">ℹ&#65039;</span>
+            <span>About</span>
+        </div>
+        <div class="bottom-nav-item" onclick="openContactModal()">
+            <span class="icon">📞</span>
+            <span>Contact</span>
+        </div>
+        <div class="bottom-nav-item" onclick='filterMediaCategoryDirect("APP")'>
+            <span class="icon">📱</span>
+            <span>Apps</span>
+        </div>
+        <div class="bottom-nav-item" onclick='filterMediaCategoryDirect("VIDEO")'>
+            <span class="icon">🎬</span>
+            <span>Video</span>
+        </div>
+        <div class="bottom-nav-item" onclick='filterMediaCategoryDirect("PHOTO")'>
+            <span class="icon">📷</span>
+            <span>Photo</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-brand">JANNATUL HOSSAIN</div>
+        <div class="footer-copy">
+            &#169; <script>document.write(new Date().getFullYear())</script> VIP MEDIA HUB. All Rights Reserved.
+        </div>
+        <div class="footer-credit">Designed by Jannatul Hossain</div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+
+    <script type="text/javascript">
+        var firebaseConfig = {
+            apiKey: "AIzaSyAxtXIuqK4BUdiJ0ZWr53ixPlKPVVWUOg4",
+            authDomain: "jannatul-dcc97.firebaseapp.com",
+            databaseURL: "https://jannatul-dcc97-default-rtdb.firebaseio.com",
+            projectId: "jannatul-dcc97",
+            storageBucket: "jannatul-dcc97.appspot.com",
+            messagingSenderId: "1051413657263",
+            appId: "1:1051413657263:android:c77f2bf48af94bf8ea465a"
+        };
+        if (typeof firebase !== 'undefined' && !firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+        var auth = firebase.auth();
+        var db = firebase.database();
+        var storage = firebase.storage();
+
+        var ADMIN_EMAIL = "jannatulhossain786@gmail.com";
+        var activeCommentPostId = null;
+
+        function toggleThemeMode() {
+            document.body.classList.toggle('light-mode');
+            var isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('vip_theme_mode', isLight ? 'light' : 'dark');
+        }
+        if (localStorage.getItem('vip_theme_mode') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        function refreshHomePage() {
+            window.location.href = window.location.pathname;
+        }
+
+        const daySelect = document.getElementById('dobDay');
+        const yearSelect = document.getElementById('dobYear');
+        for(let i=1; i<=31; i++) {
+            let opt = document.createElement('option'); opt.value = i; opt.innerText = i;
+            if(i===12) opt.selected = true;
+            daySelect.appendChild(opt);
+        }
+        const currentYear = new Date().getFullYear();
+        for(let i=currentYear; i>=1950; i--) {
+            let opt = document.createElement('option'); opt.value = i; opt.innerText = i;
+            yearSelect.appendChild(opt);
+        }
+
+        // ================= SLIDER ENGINE =================
+        var currentSlideIndex = 0;
+        var slideInterval = null;
+
+        function initSlider() {
+            db.ref('vip_slider').on('value', function(snap) {
+                var data = snap.val();
+                if (data) {
+                    var wrapper = document.getElementById('sliderWrapper');
+                    var dots = document.getElementById('sliderDots');
+                    wrapper.innerHTML = '';
+                    dots.innerHTML = '';
+                    var keys = Object.keys(data);
+                    keys.forEach(function(k, idx) {
+                        var item = data[k];
+                        var slide = document.createElement('div');
+                        slide.className = 'vip-slide';
+                        slide.onclick = function() { if(item.url) window.open(item.url, '_blank'); };
+                        slide.innerHTML = '<img src="' + item.imageUrl + '" alt="' + item.title + '" /><div class="vip-slide-caption">' + item.title + '</div>';
+                        wrapper.appendChild(slide);
+
+                        var dot = document.createElement('div');
+                        dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+                        dot.onclick = function() { showSlide(idx); };
+                        dots.appendChild(dot);
+                    });
+                    currentSlideIndex = 0;
+                    startSlideTimer();
+                }
+            });
+        }
+
+        function showSlide(index) {
+            var slides = document.querySelectorAll('.vip-slide');
+            var dots = document.querySelectorAll('.slider-dot');
+            if (!slides.length) return;
+            if (index >= slides.length) currentSlideIndex = 0;
+            else if (index < 0) currentSlideIndex = slides.length - 1;
+            else currentSlideIndex = index;
+
+            document.getElementById('sliderWrapper').style.transform = 'translateX(-' + (currentSlideIndex * 100) + '%)';
+            dots.forEach(function(dot, i) {
+                if (i === currentSlideIndex) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function nextSlide() { showSlide(currentSlideIndex + 1); }
+        function prevSlide() { showSlide(currentSlideIndex - 1); }
+
+        function startSlideTimer() {
+            if(slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 4500);
+        }
+
+        // ================= ADMIN DASHBOARD =================
+        function openAdminDashboard() {
+            document.getElementById('userMenuDropdown').style.display = 'none';
+            document.getElementById('admin-modal').style.display = 'flex';
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+            if(tabName === 'tabPost') {
+                document.querySelector('.admin-tab-btn:nth-child(1)').classList.add('active');
+                document.getElementById('adminTabPost').style.display = 'block';
+                document.getElementById('adminTabSlider').style.display = 'none';
+            } else {
+                document.querySelector('.admin-tab-btn:nth-child(2)').classList.add('active');
+                document.getElementById('adminTabPost').style.display = 'none';
+                document.getElementById('adminTabSlider').style.display = 'block';
+            }
+        }
+
+        function publishAdminContent() {
+            var title = document.getElementById('admPostTitle').value.trim();
+            var category = document.getElementById('admPostCategory').value;
+            var link = document.getElementById('admPostLink').value.trim();
+            var file = document.getElementById('admPostMediaFile').files[0];
+            var btn = document.getElementById('admPublishBtn');
+
+            if(!title || !file) { alert('Title and Media File are required!'); return; }
+            btn.innerText = 'Publishing...'; btn.disabled = true;
+
+            var fileRef = storage.ref('admin_uploads/' + Date.now() + '_' + file.name);
+            fileRef.put(file).then(function(snapshot) {
+                return snapshot.ref.getDownloadURL();
+            }).then(function(mediaUrl) {
+                var newPostRef = db.ref('vip_dynamic_posts').push();
+                return newPostRef.set({
+                    title: title,
+                    category: category,
+                    mediaUrl: mediaUrl,
+                    downloadLink: link || mediaUrl,
+                    createdAt: firebase.database.ServerValue.TIMESTAMP
+                });
+            }).then(function() {
+                btn.innerText = 'PUBLISH CONTENT'; btn.disabled = false;
+                alert('VIP Content Published Successfully!');
+                closeModalDirect('admin-modal');
+                document.getElementById('admPostTitle').value = '';
+                document.getElementById('admPostLink').value = '';
+                document.getElementById('admPostMediaFile').value = '';
+            }).catch(function(err) {
+                btn.innerText = 'PUBLISH CONTENT'; btn.disabled = false;
+                alert(err.message);
+            });
+        }
+
+        function saveAdminSlider() {
+            var title = document.getElementById('admSliderTitle').value.trim();
+            var url = document.getElementById('admSliderUrl').value.trim();
+            var file = document.getElementById('admSliderFile').files[0];
+            var btn = document.getElementById('admSliderSaveBtn');
+
+            if(!title || !file) { alert('Slider title and image required!'); return; }
+            btn.innerText = 'Saving Slider...'; btn.disabled = true;
+
+            var slideRef = storage.ref('slider_images/' + Date.now() + '_' + file.name);
+            slideRef.put(file).then(function(snapshot) {
+                return snapshot.ref.getDownloadURL();
+            }).then(function(imgUrl) {
+                return db.ref('vip_slider').push().set({
+                    title: title,
+                    url: url,
+                    imageUrl: imgUrl
+                });
+            }).then(function() {
+                btn.innerText = 'ADD TO SLIDER'; btn.disabled = false;
+                alert('Slide Added Successfully!');
+                closeModalDirect('admin-modal');
+                document.getElementById('admSliderTitle').value = '';
+                document.getElementById('admSliderUrl').value = '';
+                document.getElementById('admSliderFile').value = '';
+            }).catch(function(err) {
+                btn.innerText = 'ADD TO SLIDER'; btn.disabled = false;
+                alert(err.message);
+            });
+        }
+
+        // ================= DYNAMIC POSTS & CARDS =================
+        function setupCards() {
+            db.ref('vip_dynamic_posts').on('child_added', function(snapshot) {
+                var item = snapshot.val();
+                var id = snapshot.key;
+                if(document.querySelector('.vip-card[data-id="' + id + '"]')) return;
+
+                var grid = document.getElementById('vipGrid');
+                var card = document.createElement('div');
+                card.className = 'vip-card';
+                card.setAttribute('data-id', id);
+                card.setAttribute('data-category', item.category);
+
+                var isVideo = (item.category === 'VIDEO');
+                var mediaPreview = isVideo
+                    ? '<video src="' + item.mediaUrl + '" preload="metadata" muted playsinline style="width:100%; height:100%; object-fit:cover;"></video><div class="play-overlay-icon">&#9658;</div>'
+                    : '<img src="' + item.mediaUrl + '" alt="Preview" />';
+
+                card.innerHTML = `
+                    <div class="media-preview-box" onclick="handleMediaClick(this, '${id}')">
+                        <span class="badge-type">${item.category}</span>
+                        ${mediaPreview}
+                    </div>
+                    <div class="hidden-post-body" style="display:none;">
+                        <a href="${item.downloadLink || item.mediaUrl}">Download</a>
+                        <video src="${item.mediaUrl}"></video>
+                    </div>
+                    <h3 class="card-title"><a href="javascript:void(0)">${item.title}</a></h3>
+                    <div class="card-meta">VIP Verified Direct Access</div>
+                    <button class="btn-gold-action" onclick="handleActionClick(this, '${id}', '${item.downloadLink || item.mediaUrl}')">DOWNLOAD</button>
+                    <div class="vip-stats-row">
+                        <div class="vip-stat" onclick="incrementView(this, '${id}')">👁 <span class="view-num">0</span></div>
+                        <div class="vip-stat" onclick="toggleLike(this, '${id}')">♥ <span class="like-num">0</span></div>
+                        <div class="vip-stat" onclick="openCommentsModal('${id}')">💬 <span class="comment-num">0</span></div>
+                        <div class="vip-stat" onclick="shareLink('${item.title}', window.location.href)">&#10150; Share</div>
+                    </div>
+                `;
+                grid.insertBefore(card, grid.firstChild);
+                attachCardRealtime(card, id);
+            });
+        }
+
+        function attachCardRealtime(card, cleanId) {
+            db.ref('vip_posts/' + cleanId + '/views').on('value', function(snap) {
+                var el = card.querySelector('.view-num');
+                if(el) el.innerText = snap.val() || 0;
+            });
+            db.ref('vip_posts/' + cleanId + '/likes').on('value', function(snap) {
+                var el = card.querySelector('.like-num');
+                if(el) el.innerText = snap.val() || 0;
+            });
+            db.ref('vip_posts/' + cleanId + '/comments').on('value', function(snap) {
+                var el = card.querySelector('.comment-num');
+                if(el) el.innerText = snap.numChildren() || 0;
+            });
+
+            var user = auth.currentUser;
+            if(user) {
+                db.ref('vip_posts/' + cleanId + '/userLikes/' + user.uid).once('value', function(snap) {
+                    if(snap.exists()) card.querySelector('.vip-stat:nth-child(2)').classList.add('active-like');
+                });
+            }
+        }
+
+        // ================= VIDEO PLAYER & PHOTO PREVIEW =================
+        function handleMediaClick(box, id) {
+            var card = box.closest('.vip-card');
+            incrementView(card, id);
+            var cat = card.getAttribute('data-category');
+            var hiddenBody = card.querySelector('.hidden-post-body');
+            var modal = document.getElementById('media-viewer-modal');
+            var body = document.getElementById('mediaModalBody');
+            var title = document.getElementById('mediaModalTitle');
+
+            if (cat === 'PHOTO') {
+                var img = box.querySelector('img');
+                if (img && img.src) {
+                    title.innerText = 'Photo View';
+                    body.innerHTML = '<img src="' + img.src + '" style="max-width:100%; max-height:65vh; border-radius:10px; object-fit:contain;" />';
+                    modal.style.display = 'flex';
+                }
+            } else if (cat === 'VIDEO') {
+                title.innerText = 'Video Player';
+                var videoSrc = "";
+                var videoEl = (hiddenBody ? hiddenBody.querySelector('video') : null) || box.querySelector('video');
+                if (videoEl && videoEl.src) {
+                    videoSrc = videoEl.src;
+                }
+
+                var iframe = hiddenBody ? hiddenBody.querySelector('iframe') : null;
+                var rawLink = findDownloadLink(hiddenBody);
+
+                if (iframe && iframe.src) {
+                    body.innerHTML = '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;"><iframe src="' + iframe.src + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
+                } else if (videoSrc) {
+                    body.innerHTML = '<video src="' + videoSrc + '" controls autoplay playsinline style="width:100%; max-height:65vh; border-radius:10px; background:#000; outline:none;"></video>';
+                } else if (rawLink && (rawLink.includes('youtube.com') || rawLink.includes('youtu.be'))) {
+                    var yId = extractYouTubeID(rawLink);
+                    if (yId) {
+                        body.innerHTML = '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;"><iframe src="https://www.youtube.com/embed/' + yId + '?autoplay=1" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen" allowfullscreen></iframe></div>';
+                    } else {
+                        window.open(rawLink, '_blank');
+                        return;
+                    }
+                } else if (rawLink) {
+                    body.innerHTML = '<video src="' + rawLink + '" controls autoplay playsinline style="width:100%; max-height:65vh; border-radius:10px; background:#000; outline:none;"></video>';
+                } else {
+                    var postUrl = card.querySelector('.card-title a').href;
+                    window.location.href = postUrl;
+                    return;
+                }
+                modal.style.display = 'flex';
+            } else {
+                var targetUrl = findDownloadLink(hiddenBody) || card.querySelector('.card-title a').href;
+                if(targetUrl && targetUrl !== 'javascript:void(0)') {
+                    window.open(targetUrl, '_blank');
+                }
+            }
+        }
+
+        function extractYouTubeID(url) {
+            var regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            var match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        // ================= DOWNLOAD LOGIC =================
+        function handleActionClick(btn, id, fallbackUrl) {
+            var card = btn.closest('.vip-card');
+            incrementView(card, id);
+            var cat = card.getAttribute('data-category');
+            var hiddenBody = card.querySelector('.hidden-post-body');
+            var targetLink = findDownloadLink(hiddenBody) || fallbackUrl;
+
+            if (cat === 'PHOTO') {
+                var img = card.querySelector('.media-preview-box img');
+                if (img && img.src) {
+                    var highResPhoto = img.src.replace(/\/s\d+.*?\//, '/s0/');
+                    downloadDirectFile(highResPhoto, 'VIP-Photo.jpg');
+                    return;
+                }
+            }
+
+            if (cat === 'VIDEO') {
+                var videoEl = (hiddenBody ? hiddenBody.querySelector('video') : null) || card.querySelector('.media-preview-box video');
+                if (videoEl && videoEl.src) {
+                    downloadDirectFile(videoEl.src, 'VIP-Video.mp4');
+                    return;
+                }
+            }
+
+            if (targetLink && targetLink !== 'javascript:void(0)') {
+                downloadDirectFile(targetLink, 'VIP-Download');
+            } else {
+                window.location.href = fallbackUrl;
+            }
+        }
+
+        function downloadDirectFile(fileUrl, defaultName) {
+            if (!fileUrl) return;
+            var a = document.createElement('a');
+            a.href = fileUrl;
+            a.target = '_blank';
+            a.setAttribute('download', defaultName);
+            a.setAttribute('rel', 'noopener noreferrer');
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function() { a.remove(); }, 100);
+        }
+
+        function findDownloadLink(hiddenBody) {
+            if (!hiddenBody) return null;
+            var anchors = hiddenBody.querySelectorAll('a');
+            for (var i = 0; i < anchors.length; i++) {
+                var href = anchors[i].href;
+                if (href && (href.includes('drive.google.com') || href.includes('mediafire.com') || href.includes('mega.nz') || href.includes('.apk') || href.includes('.zip') || href.includes('.mp4') || href.includes('firebasestorage') || href.includes('download') || href.includes('t.me') || href.includes('youtube.com') || href.includes('youtu.be'))) {
+                    return href;
+                }
+            }
+            return null;
+        }
+
+        // ================= SEARCH & FILTERS =================
+        function filterMediaCategory(category, element) {
+            document.querySelectorAll('.filter-tab').forEach(function(tab) { tab.classList.remove('active'); });
+            if(element) element.classList.add('active');
+
+            var cards = document.querySelectorAll('.vip-card');
+            cards.forEach(function(card) {
+                var cardCat = card.getAttribute('data-category') || 'APP';
+                card.style.display = (category === 'ALL' || cardCat === category) ? 'flex' : 'none';
+            });
+        }
+
+        function filterMediaCategoryDirect(category) {
+            var tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(function(tab) {
+                if(tab.innerText.trim().toUpperCase() === category) {
+                    filterMediaCategory(category, tab);
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function searchVIP() {
+            var query = document.getElementById('searchInput').value.toUpperCase();
+            var cards = document.querySelectorAll('.vip-card');
+            cards.forEach(function(card) {
+                var title = card.querySelector('.card-title').innerText.toUpperCase();
+                card.style.display = (title.indexOf(query) > -1) ? 'flex' : 'none';
+            });
+        }
+
+        function startVoiceSearch() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                var recognition = new SpeechRecognition();
+                recognition.lang = 'hi-IN';
+                recognition.interimResults = false;
+                
+                var micBtn = document.getElementById('voiceSearchBtn');
+                micBtn.style.color = '#ff4757';
+
+                recognition.onresult = function(event) {
+                    var transcript = event.results[0][0].transcript;
+                    document.getElementById('searchInput').value = transcript;
+                    searchVIP();
+                    micBtn.style.color = 'var(--gold-primary)';
+                };
+                recognition.onerror = function() { micBtn.style.color = 'var(--gold-primary)'; };
+                recognition.onend = function() { micBtn.style.color = 'var(--gold-primary)'; };
+                recognition.start();
+            } else {
+                alert('Voice search is not supported in your browser.');
+            }
+        }
+
+        // ================= REALTIME STATS =================
+        function incrementView(element, id) {
+            var cleanId = id.replace(/[^a-zA-Z0-9]/g, '');
+            db.ref('vip_posts/' + cleanId + '/views').transaction(function(c) { return (c || 0) + 1; });
+        }
+
+        function toggleLike(btn, id) {
+            var user = auth.currentUser;
+            if(!user) { alert("Please login to like!"); openAuthModal(); return; }
+            var cleanId = id.replace(/[^a-zA-Z0-9]/g, '');
+            var userLikeRef = db.ref('vip_posts/' + cleanId + '/userLikes/' + user.uid);
+            var postLikeRef = db.ref('vip_posts/' + cleanId + '/likes');
+
+            userLikeRef.once('value', function(snap) {
+                if(snap.exists()) {
+                    userLikeRef.remove();
+                    postLikeRef.transaction(function(c) { return (c > 0) ? c - 1 : 0; });
+                    btn.classList.remove('active-like');
+                } else {
+                    userLikeRef.set(true);
+                    postLikeRef.transaction(function(c) { return (c || 0) + 1; });
+                    btn.classList.add('active-like');
+                }
+            });
+        }
+
+        function shareLink(title, url) {
+            if (navigator.share) {
+                navigator.share({ title: title, url: url }).catch(function(){});
+            } else {
+                navigator.clipboard.writeText(url).then(function() {
+                    alert('Link copied to clipboard!');
+                }).catch(function() { prompt('Copy link:', url); });
+            }
+        }
+
+        // ================= SOCIAL LINKS =================
+        function toggleAddLinkForm() {
+            var form = document.getElementById('addLinkFormBox');
+            form.style.display = (form.style.display === 'none') ? 'block' : 'none';
+        }
+
+        function saveCustomSocialLink() {
+            var name = document.getElementById('customLinkName').value.trim();
+            var logo = document.getElementById('customLinkLogo').value.trim();
+            var url = document.getElementById('customLinkUrl').value.trim();
+            if(!name || !url) { alert('Please enter both platform name and link.'); return; }
+
+            var linkData = { name: name, logo: logo, url: url };
+            var savedLinks = JSON.parse(localStorage.getItem('vip_custom_social_links') || '[]');
+            savedLinks.push(linkData);
+            localStorage.setItem('vip_custom_social_links', JSON.stringify(savedLinks));
+
+            renderCustomSocialLinks();
+            document.getElementById('customLinkName').value = '';
+            document.getElementById('customLinkLogo').value = '';
+            document.getElementById('customLinkUrl').value = '';
+            toggleAddLinkForm();
+        }
+
+        function renderCustomSocialLinks() {
+            var savedLinks = JSON.parse(localStorage.getItem('vip_custom_social_links') || '[]');
+            var container = document.getElementById('socialLinksContainer');
+            var existingCustom = container.querySelectorAll('.custom-social-item');
+            existingCustom.forEach(function(el) { el.remove(); });
+
+            savedLinks.forEach(function(item) {
+                var a = document.createElement('a');
+                a.className = 'social-link-item custom-social-item';
+                a.href = item.url;
+                a.target = '_blank';
+                var iconHtml = item.logo ? `<img src="${item.logo}" alt="${item.name}" />` : `<span>🔗</span>`;
+                a.innerHTML = iconHtml + ' ' + item.name;
+                container.appendChild(a);
+            });
+        }
+
+        // ================= COMMENTS SYSTEM =================
+        function openCommentsModal(id) {
+            activeCommentPostId = id.replace(/[^a-zA-Z0-9]/g, '');
+            var container = document.getElementById('commentListContainer');
+            container.innerHTML = '<p style="text-align:center; padding-top:20px; color:var(--text-light); font-size:12px;">Loading comments...</p>';
+            
+            db.ref('vip_posts/' + activeCommentPostId + '/comments').on('value', function(snap) {
+                container.innerHTML = '';
+                if(!snap.exists()) {
+                    container.innerHTML = '<p style="text-align:center; padding-top:20px; color:var(--text-light); font-size:12px;">No comments yet. Write yours below!</p>';
+                    return;
+                }
+                snap.forEach(function(child) {
+                    var c = child.val();
+                    var item = document.createElement('div');
+                    item.className = 'cm-user-item';
+                    var displayName = c.userName || 'VIP Member';
+                    if (displayName.indexOf('@') > -1) displayName = displayName.split('@')[0];
+
+                    item.innerHTML = `
+                        <img class="cm-user-avatar" src="${c.userPhoto || 'https://via.placeholder.com/34?text=U'}" />
+                        <div class="cm-user-content">
+                            <div class="cm-user-name">${displayName}</div>
+                            <div class="cm-user-text">${c.text}</div>
+                        </div>`;
+                    container.appendChild(item);
+                });
+                container.scrollTop = container.scrollHeight;
+            });
+            document.getElementById('comment-modal').style.display = 'flex';
+        }
+
+        function submitRealComment() {
+            var inp = document.getElementById('commentInput');
+            var txt = inp.value.trim();
+            var user = auth.currentUser;
+            if(!user) { alert('Please log in with VIP account to comment.'); openAuthModal(); return; }
+            if(!txt || !activeCommentPostId) return;
+
+            db.ref('users/' + user.uid).once('value').then(function(snap) {
+                var uData = snap.val() || {};
+                var name = (uData.firstName ? (uData.firstName + (uData.surname ? ' ' + uData.surname : '')) : (user.displayName || user.email.split('@')[0]));
+                var photo = uData.profilePhotoURL || 'https://via.placeholder.com/34?text=U';
+
+                var newRef = db.ref('vip_posts/' + activeCommentPostId + '/comments').push();
+                newRef.set({
+                    text: txt,
+                    userId: user.uid,
+                    userName: name,
+                    userPhoto: photo,
+                    timestamp: firebase.database.ServerValue.TIMESTAMP
+                });
+                inp.value = '';
+            });
+        }
+
+        // ================= AUTH ENGINE =================
+        auth.onAuthStateChanged(function(user) {
+            var btn = document.getElementById('authTriggerBtn');
+            var avatar = document.getElementById('auth-user-avatar');
+            var adminOption = document.getElementById('adminDashboardLink');
+
+            if(user) {
+                btn.style.display = 'none';
+                avatar.style.display = 'block';
+                if(user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                    adminOption.style.display = 'block';
+                } else {
+                    adminOption.style.display = 'none';
+                }
+
+                db.ref('users/' + user.uid).once('value').then(function(snap) {
+                    var data = snap.val();
+                    avatar.src = (data && data.profilePhotoURL) ? data.profilePhotoURL : 'https://via.placeholder.com/34?text=U';
+                });
+            } else {
+                btn.style.display = 'block';
+                avatar.style.display = 'none';
+                adminOption.style.display = 'none';
+            }
+        });
+
+        function toggleAuthView(isSignup) {
+            document.getElementById('vipLoginView').style.display = isSignup ? 'none' : 'block';
+            document.getElementById('vipSignupView').style.display = isSignup ? 'block' : 'none';
+            document.getElementById('vipUpdateView').style.display = 'none';
+            document.getElementById('authModalTitle').innerText = isSignup ? 'VIP Membership Registration' : 'VIP Portal Access';
+        }
+
+        function previewUserPhoto(event) {
+            var reader = new FileReader();
+            reader.onload = function(){ document.getElementById('signupPhotoPreview').src = reader.result; };
+            if(event.target.files[0]) { reader.readAsDataURL(event.target.files[0]); }
+        }
+
+        function handleVIPLogin() {
+            var email = document.getElementById('vipLogEmail').value;
+            var pass = document.getElementById('vipLogPass').value;
+            if(!email || !pass) { alert('Please enter both Email and Password'); return; }
+            var btn = document.getElementById('loginSubmitBtn');
+            btn.innerText = 'Logging in...'; btn.disabled = true;
+
+            auth.signInWithEmailAndPassword(email, pass).then(function() {
+                btn.innerText = 'LOG IN'; btn.disabled = false;
+                closeModalDirect('auth-modal');
+                alert('Welcome back VIP Member!');
+            }).catch(function(err) {
+                btn.innerText = 'LOG IN'; btn.disabled = false;
+                alert(err.message);
+            });
+        }
+
+        function handleVIPRegister() {
+            var email = document.getElementById('regEmail').value;
+            var pass = document.getElementById('regPass').value;
+            var fname = document.getElementById('regFname').value;
+            var sname = document.getElementById('regSname').value;
+            var day = document.getElementById('dobDay').value;
+            var month = document.getElementById('dobMonth').value;
+            var year = document.getElementById('dobYear').value;
+            var gender = document.getElementById('gFemale').checked ? 'Female' : 'Male';
+            var photoFile = document.getElementById('signupPhotoInput').files[0];
+
+            if(!email || !pass || !fname) { alert('Please fill in required fields'); return; }
+            var btn = document.getElementById('signupSubmitBtn');
+            btn.innerText = 'Creating Account...'; btn.disabled = true;
+
+            auth.createUserWithEmailAndPassword(email, pass).then(function(cred) {
+                var uid = cred.user.uid;
+                if(photoFile) {
+                    var sRef = storage.ref('profile_photos/' + uid + '/' + photoFile.name);
+                    return sRef.put(photoFile).then(function(snap) {
+                        return snap.ref.getDownloadURL();
+                    }).then(function(url) {
+                        return db.ref('users/' + uid).set({
+                            firstName: fname, surname: sname, email: email, password: pass,
+                            dob: day + ' ' + month + ' ' + year, gender: gender,
+                            profilePhotoURL: url, createdAt: firebase.database.ServerValue.TIMESTAMP
+                        });
+                    });
+                } else {
+                    return db.ref('users/' + uid).set({
+                        firstName: fname, surname: sname, email: email, password: pass,
+                        dob: day + ' ' + month + ' ' + year, gender: gender,
+                        profilePhotoURL: 'https://via.placeholder.com/70?text=VIP', createdAt: firebase.database.ServerValue.TIMESTAMP
+                    });
+                }
+            }).then(function() {
+                btn.innerText = 'CREATE VIP ACCOUNT'; btn.disabled = false;
+                closeModalDirect('auth-modal');
+                alert('VIP Account Created Successfully!');
+            }).catch(function(err) {
+                btn.innerText = 'CREATE VIP ACCOUNT'; btn.disabled = false;
+                alert(err.message);
+            });
+        }
+
+        function handlePasswordUpdate() {
+            var email = document.getElementById('updEmail').value;
+            var oldPass = document.getElementById('updOldPass').value;
+            var newPass = document.getElementById('updNewPass').value;
+            if(!email || !oldPass || !newPass) { alert("Please fill all fields."); return; }
+            var btn = document.getElementById('updateSubmitBtn');
+            btn.innerText = "Updating..."; btn.disabled = true;
+
+            var cred = firebase.auth.EmailAuthProvider.credential(email, oldPass);
+            var user = auth.currentUser;
+            user.reauthenticateWithCredential(cred).then(function() {
+                return user.updatePassword(newPass);
+            }).then(function() {
+                return db.ref('users/' + user.uid).update({ password: newPass });
+            }).then(function() {
+                btn.innerText = "UPDATE PASSWORD"; btn.disabled = false;
+                closeModalDirect('auth-modal');
+                alert("Success! Password updated.");
+            }).catch(function(err) {
+                btn.innerText = "UPDATE PASSWORD"; btn.disabled = false;
+                alert(err.message);
+            });
+        }
+
+        function resetPasswordPrompt() {
+            var email = prompt("Enter your registered email for password reset link:");
+            if(email) {
+                auth.sendPasswordResetEmail(email).then(function() {
+                    alert("Password reset email sent to " + email);
+                }).catch(function(err) { alert(err.message); });
+            }
+        }
+
+        function handleLogout() {
+            auth.signOut().then(function() {
+                document.getElementById('userMenuDropdown').style.display = 'none';
+                alert("Logged out successfully");
+            });
+        }
+
+        function toggleUserDropdown() {
+            var menu = document.getElementById('userMenuDropdown');
+            menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function openUpdatePassword() {
+            document.getElementById('userMenuDropdown').style.display = 'none';
+            document.getElementById('vipLoginView').style.display = 'none';
+            document.getElementById('vipSignupView').style.display = 'none';
+            document.getElementById('vipUpdateView').style.display = 'block';
+            document.getElementById('authModalTitle').innerText = 'Update Password';
+            document.getElementById('auth-modal').style.display = 'flex';
+        }
+
+        function openAuthModal() {
+            toggleAuthView(false);
+            document.getElementById('auth-modal').style.display = 'flex';
+        }
+
+        function openContactModal() { 
+            renderCustomSocialLinks();
+            document.getElementById('contact-modal').style.display = 'flex'; 
+        }
+        function openAboutModal() { document.getElementById('about-modal').style.display = 'flex'; }
+
+        function closeModal(e, id) { if(e.target.id === id) document.getElementById(id).style.display = 'none'; }
+        function closeModalDirect(id) { 
+            var modal = document.getElementById(id);
+            if(modal) modal.style.display = 'none';
+            if(id === 'media-viewer-modal') document.getElementById('mediaModalBody').innerHTML = '';
+            if(id === 'comment-modal' && activeCommentPostId) {
+                db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
+            }
+        }
+
+        window.onclick = function(e) {
+            if(!e.target.matches('#auth-user-avatar') && !e.target.closest('#userMenuDropdown')) {
+                document.getElementById('userMenuDropdown').style.display = 'none';
+            }
+        };
+
+        window.onload = function() {
+            initSlider();
+            setupCards();
+            renderCustomSocialLinks();
+        };
+    </script>
+</body>
+</html>
