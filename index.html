@@ -41,7 +41,7 @@
             font-family: 'Montserrat', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        button, a, .filter-tab, .admin-tab-btn, .vip-stat, .bottom-nav-item, .modal-close, .user-dropdown-item, .switch-wrap {
+        button, a, .filter-tab, .admin-tab-btn, .vip-stat, .bottom-nav-item, .modal-close, .user-dropdown-item, .vip-toggle-switch, .cm-action-btn, .cm-user-item {
             user-select: none;
             -webkit-user-select: none;
         }
@@ -84,7 +84,6 @@
             -webkit-text-fill-color: transparent;
             white-space: nowrap;
             cursor: pointer;
-            user-select: none;
             overflow: hidden;
             text-overflow: ellipsis;
         }
@@ -172,7 +171,7 @@
             fill: #ffffff;
         }
 
-        /* Blue Tick Badge */
+        /* Blue Tick & Owner Badges */
         .blue-tick-icon {
             display: inline-flex;
             align-items: center;
@@ -189,6 +188,22 @@
             width: 9px;
             height: 9px;
             fill: #ffffff;
+        }
+        .owner-crown-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: var(--gold-gradient);
+            color: #0a0b0e;
+            font-size: 8.5px;
+            font-weight: 900;
+            padding: 1.5px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            box-shadow: 0 0 6px rgba(212, 175, 55, 0.45);
+            flex-shrink: 0;
         }
 
         .container { max-width: 800px; margin: 20px auto 80px; padding: 0 14px; position: relative; }
@@ -334,7 +349,6 @@
             cursor: pointer;
             z-index: 10;
             font-weight: bold;
-            user-select: none;
         }
         .slider-btn.prev { left: 10px; }
         .slider-btn.next { right: 10px; }
@@ -573,28 +587,201 @@
         .gender-box-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
         .gender-radio { flex: 1; background: var(--input-bg); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
 
-        /* Comment list styles */
-        .cm-user-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
-        .cm-user-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold-primary); }
-        .cm-user-content { background: var(--input-bg); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 8px 12px; flex: 1; }
-        .cm-user-name { font-size: 11px; font-weight: 700; color: var(--gold-light); margin-bottom: 2px; display: flex; align-items: center; }
-        .cm-user-text { font-size: 12px; color: var(--text-main); }
+        /* Comment & Reply & Like Styles (Instagram / Facebook Style) */
+        .cm-user-item { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 12px; 
+            align-items: flex-start; 
+            position: relative;
+            transition: transform 0.18s ease-out;
+            touch-action: pan-y;
+        }
+        .cm-swipe-indicator {
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.15s;
+            pointer-events: none;
+        }
+        .cm-user-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold-primary); flex-shrink: 0; }
+        .cm-user-content { background: var(--input-bg); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px 12px; flex: 1; min-width: 0; text-align: left; }
+        .cm-user-name { font-size: 11.5px; font-weight: 700; color: var(--gold-light); margin-bottom: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+        .cm-reply-quote {
+            background: rgba(212, 175, 55, 0.08);
+            border-left: 2.5px solid var(--gold-primary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 5px;
+            font-size: 10.5px;
+            color: var(--text-light);
+        }
+        .cm-reply-quote b {
+            color: var(--gold-light);
+            display: block;
+            font-size: 10px;
+            margin-bottom: 1px;
+        }
+        .cm-user-text { font-size: 12.5px; color: var(--text-main); line-height: 1.4; word-wrap: break-word; }
+        .cm-actions-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 6px;
+            padding-top: 4px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        .cm-action-btn {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-light);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s, transform 0.15s;
+        }
+        .cm-action-btn:active { transform: scale(0.92); }
+        .cm-action-btn:hover { color: var(--gold-light); }
+        .cm-action-btn.liked { color: #ff4757; }
+
+        .reply-preview-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--card-border);
+            border-left: 3px solid var(--gold-primary);
+            border-radius: 8px;
+            padding: 7px 10px;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        .reply-preview-text {
+            font-size: 11px;
+            color: var(--text-light);
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            flex: 1;
+            padding-right: 8px;
+        }
+        .reply-preview-text b {
+            color: var(--gold-light);
+        }
+        .reply-cancel-btn {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ff4757;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+        }
 
         /* Dropdown Menu */
         .user-dropdown-menu {
             position: fixed; top: 62px; right: 12px;
             background: var(--card-dark); border: 1px solid var(--card-border);
-            border-radius: 10px; width: 200px; display: none; z-index: 10001;
+            border-radius: 10px; width: 210px; display: none; z-index: 10001;
             box-shadow: var(--gold-glow); overflow: hidden;
         }
-        .user-dropdown-item { padding: 12px 14px; font-size: 13px; color: var(--text-main); cursor: pointer; border-bottom: 1px solid var(--border-subtle); }
+        .user-dropdown-item { padding: 12px 14px; font-size: 13px; color: var(--text-main); cursor: pointer; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; flex-wrap: wrap; }
         .user-dropdown-item:hover { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); }
         .user-dropdown-item:last-child { border: none; }
 
-        /* Admin Tabs & User Management Styles */
+        /* Admin Tabs & Management Lists */
         .admin-nav-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
         .admin-tab-btn { flex: 1; padding: 9px 6px; background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--text-light); font-size: 11px; font-weight: 700; border-radius: 8px; cursor: pointer; transition: 0.2s; }
         .admin-tab-btn.active { background: var(--gold-gradient); color: #0a0b0e; border-color: transparent; }
+
+        .admin-manage-section {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            text-align: left;
+        }
+        .admin-manage-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .admin-manage-list {
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .admin-manage-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+        .admin-manage-item-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .admin-manage-thumb {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid var(--card-border);
+            background: #000;
+            flex-shrink: 0;
+        }
+        .admin-manage-text {
+            min-width: 0;
+            flex: 1;
+        }
+        .admin-manage-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .admin-manage-sub {
+            font-size: 10px;
+            color: var(--gold-primary);
+            margin-top: 2px;
+        }
+        .btn-delete-item {
+            background: #ff4757;
+            color: #ffffff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .btn-delete-item:hover { opacity: 0.85; }
 
         .admin-stats-grid {
             display: grid;
@@ -741,13 +928,11 @@
             transition: 0.28s ease;
             box-shadow: 0 1px 3px rgba(0,0,0,0.4);
         }
-        /* Blue Tick Switch ON state */
         .vip-toggle-switch.tick-switch input:checked + .vip-toggle-slider {
             background-color: #1da1f2;
             border-color: #1da1f2;
             box-shadow: 0 0 8px rgba(29, 161, 242, 0.5);
         }
-        /* Ban Switch ON state */
         .vip-toggle-switch.ban-switch input:checked + .vip-toggle-slider {
             background-color: #ff4757;
             border-color: #ff4757;
@@ -905,12 +1090,12 @@
             </div>
             
             <div class="admin-nav-tabs">
-                <button class="admin-tab-btn active" id="btnTabPost" onclick='switchAdminTab("tabPost")'>Create Post</button>
-                <button class="admin-tab-btn" id="btnTabSlider" onclick='switchAdminTab("tabSlider")'>Slider Setup</button>
+                <button class="admin-tab-btn active" id="btnTabPost" onclick='switchAdminTab("tabPost")'>Posts</button>
+                <button class="admin-tab-btn" id="btnTabSlider" onclick='switchAdminTab("tabSlider")'>Sliders</button>
                 <button class="admin-tab-btn" id="btnTabUsers" onclick='switchAdminTab("tabUsers")'>Users (<span id="tabUsersBadge">0</span>)</button>
             </div>
 
-            <!-- Tab 1: Create VIP Post -->
+            <!-- Tab 1: Create & Delete VIP Posts -->
             <div id="adminTabPost">
                 <div class="auth-form-group">
                     <label>Content Title</label>
@@ -934,9 +1119,16 @@
                     <input id="admPostLink" placeholder="https://raw.githubusercontent.com/..." type="url" />
                 </div>
                 <button class="btn-gold-action" id="admPublishBtn" onclick="publishAdminContent()">PUBLISH CONTENT</button>
+
+                <div class="admin-manage-section">
+                    <div class="admin-manage-title">Manage Published Posts (<span id="adminPostCount">0</span>)</div>
+                    <div class="admin-manage-list" id="adminPostsManageList">
+                        <p style="font-size:11px; color:var(--text-light);">No posts found.</p>
+                    </div>
+                </div>
             </div>
 
-            <!-- Tab 2: Manage Slider -->
+            <!-- Tab 2: Manage & Delete Sliders -->
             <div id="adminTabSlider" style="display:none;">
                 <div class="auth-form-group">
                     <label>Slide Title / Caption</label>
@@ -951,9 +1143,16 @@
                     <input id="admSliderUrl" placeholder="https://..." type="url" />
                 </div>
                 <button class="btn-gold-action" id="admSliderSaveBtn" onclick="saveAdminSlider()">ADD TO SLIDER</button>
+
+                <div class="admin-manage-section">
+                    <div class="admin-manage-title">Manage Active Sliders (<span id="adminSliderCount">0</span>)</div>
+                    <div class="admin-manage-list" id="adminSlidersManageList">
+                        <p style="font-size:11px; color:var(--text-light);">No sliders found.</p>
+                    </div>
+                </div>
             </div>
 
-            <!-- Tab 3: Users Management (Counting, Blue Tick Toggle Switch, Ban/Unban Toggle Switch) -->
+            <!-- Tab 3: Users Management -->
             <div id="adminTabUsers" style="display:none;">
                 <div class="admin-stats-grid">
                     <div class="admin-stat-card">
@@ -1133,17 +1332,27 @@
         </div>
     </div>
 
-    <!-- Comments Modal -->
+    <!-- Comments Modal (Swipe/Hold Reply + Owner Badge + Comment Likes) -->
     <div class="vip-modal-overlay" id="comment-modal" onclick='closeModal(event, "comment-modal")'>
         <div class="vip-modal-box" onclick="event.stopPropagation()">
             <div class="modal-head">
-                <span class="modal-title">VIP Discussion</span>
+                <div>
+                    <span class="modal-title">VIP Discussion</span>
+                    <div style="font-size:9.5px; color:var(--text-light); margin-top:2px;">Hold &amp; slide right on any comment to reply</div>
+                </div>
                 <span class="modal-close" onclick='closeModalDirect("comment-modal")'>&#215;</span>
             </div>
-            <div id="commentListContainer" style="min-height:140px; max-height:240px; overflow-y:auto; margin-bottom:12px;"></div>
+            <div id="commentListContainer" style="min-height:160px; max-height:280px; overflow-y:auto; margin-bottom:10px; padding-right:2px;"></div>
+            
+            <!-- Active Reply Preview Box -->
+            <div class="reply-preview-banner" id="replyPreviewBanner">
+                <div class="reply-preview-text" id="replyPreviewText">Replying to <b>User</b></div>
+                <span class="reply-cancel-btn" onclick="cancelReplyMode()" title="Cancel Reply">&#215;</span>
+            </div>
+
             <div style="display:flex; gap:8px;">
-                <input id="commentInput" placeholder="Write a comment..." style="flex:1; padding:10px 14px; background:var(--input-bg); border:1px solid var(--card-border); border-radius:20px; color:var(--text-main); outline:none; font-size:12px;" type="text" />
-                <button onclick="submitRealComment()" style="background:var(--gold-gradient); color:#0a0b0e; border:none; padding:0 16px; border-radius:20px; font-weight:700; cursor:pointer;">POST</button>
+                <input id="commentInput" onkeydown="if(event.key==='Enter') submitRealComment();" placeholder="Write a comment..." style="flex:1; padding:10px 14px; background:var(--input-bg); border:1px solid var(--card-border); border-radius:20px; color:var(--text-main); outline:none; font-size:12px;" type="text" />
+                <button onclick="submitRealComment()" style="background:var(--gold-gradient); color:#0a0b0e; border:none; padding:0 16px; border-radius:20px; font-weight:800; font-size:11px; cursor:pointer;">POST</button>
             </div>
         </div>
     </div>
@@ -1240,12 +1449,16 @@
 
         var ADMIN_EMAIL = "jannatulhossain786@gmail.com";
         var activeCommentPostId = null;
+        var activeReplyTarget = null;
         var allUsersCache = {};
+        var allPostsCache = {};
+        var allSlidersCache = {};
         var usersSyncError = null;
         var currentUserListenerRef = null;
         var usersListListenerAttached = false;
 
         var BLUE_TICK_SVG = '<span class="blue-tick-icon" title="Verified Account"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>';
+        var OWNER_BADGE_HTML = '<span class="owner-crown-badge" title="Site Owner">OWNER</span>';
 
         function getCleanId(id) {
             return String(id).replace(/[^a-zA-Z0-9]/g, '');
@@ -1287,7 +1500,7 @@
             yearSelect.appendChild(opt);
         }
 
-        // ================= SLIDER ENGINE =================
+        // ================= SLIDER ENGINE & ADMIN DELETE =================
         var currentSlideIndex = 0;
         var slideInterval = null;
 
@@ -1300,7 +1513,7 @@
             wrapper.innerHTML = '';
             dots.innerHTML = '';
 
-            if (!data) {
+            if (!data || Object.keys(data).length === 0) {
                 if (sliderBox) sliderBox.style.display = 'none';
                 return;
             }
@@ -1312,7 +1525,7 @@
                 var slide = document.createElement('div');
                 slide.className = 'vip-slide';
                 slide.onclick = function() { if(item.url) window.open(item.url, '_blank'); };
-                slide.innerHTML = '<img src="' + item.imageUrl + '" alt="' + escapeHtml(item.title) + '" /><div class="vip-slide-caption">' + escapeHtml(item.title) + '</div>';
+                slide.innerHTML = '<img src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.title) + '" /><div class="vip-slide-caption">' + escapeHtml(item.title) + '</div>';
                 wrapper.appendChild(slide);
 
                 var dot = document.createElement('div');
@@ -1333,6 +1546,9 @@
 
             db.ref('vip_slider').on('value', function(snap) {
                 var data = snap.val();
+                allSlidersCache = data || {};
+                renderAdminSlidersManageList();
+
                 if (data) {
                     localStorage.setItem('vip_cached_slider', JSON.stringify(data));
                     renderSliderData(data);
@@ -1340,6 +1556,53 @@
                     localStorage.removeItem('vip_cached_slider');
                     renderSliderData(null);
                 }
+            });
+        }
+
+        function renderAdminSlidersManageList() {
+            var container = document.getElementById('adminSlidersManageList');
+            var countEl = document.getElementById('adminSliderCount');
+            if (!container) return;
+
+            var keys = Object.keys(allSlidersCache);
+            if (countEl) countEl.innerText = keys.length;
+
+            if (!keys.length) {
+                container.innerHTML = '<p style="font-size:11px; color:var(--text-light);">No active sliders found.</p>';
+                return;
+            }
+
+            var html = '';
+            keys.forEach(function(key) {
+                var s = allSlidersCache[key] || {};
+                html += `
+                    <div class="admin-manage-item">
+                        <div class="admin-manage-item-info">
+                            <img class="admin-manage-thumb" src="${escapeHtml(s.imageUrl)}" alt="Slide" />
+                            <div class="admin-manage-text">
+                                <div class="admin-manage-name">${escapeHtml(s.title || 'Slider Banner')}</div>
+                                <div class="admin-manage-sub">${escapeHtml(s.url || 'No target URL')}</div>
+                            </div>
+                        </div>
+                        <button class="btn-delete-item" onclick="deleteAdminSlider('${key}')">DELETE</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function deleteAdminSlider(sliderKey) {
+            var currentUser = auth.currentUser;
+            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                alert('Unauthorized action.');
+                return;
+            }
+            if (!confirm('Delete this slider permanently from Firebase?')) return;
+
+            db.ref('vip_slider/' + sliderKey).remove().then(function() {
+                localStorage.removeItem('vip_cached_slider');
+            }).catch(function(err) {
+                alert('Error deleting slider: ' + err.message);
             });
         }
 
@@ -1417,7 +1680,7 @@
             if (usersSyncError) {
                 container.innerHTML = '<div style="text-align:center; padding:16px; color:#ff4757; font-size:12px; border:1px dashed #ff4757; border-radius:10px;">' +
                     '<b>Database Permission Error:</b> ' + escapeHtml(usersSyncError) + '<br/><br/>' +
-                    '<span style="color:var(--text-light); font-size:11px;">Firebase Console > Realtime Database > Rules mein <b>"users": { ".read": "auth != null" }</b> publish karein.</span>' +
+                    '<span style="color:var(--text-light); font-size:11px;">Firebase Console > Realtime Database > Rules mein <b>"users": { ".read": "auth != null && auth.token.email == \'jannatulhossain786@gmail.com\'" }</b> publish karein.</span>' +
                     '</div>';
                 return;
             }
@@ -1431,7 +1694,6 @@
                 return;
             }
 
-            // Sort newest first
             keys.sort(function(a, b) {
                 var tA = (allUsersCache[a] && allUsersCache[a].createdAt) ? allUsersCache[a].createdAt : 0;
                 var tB = (allUsersCache[b] && allUsersCache[b].createdAt) ? allUsersCache[b].createdAt : 0;
@@ -1456,6 +1718,7 @@
                 var isAdminAccount = (email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
                 var photo = u.profilePhotoURL || 'https://via.placeholder.com/40?text=VIP';
                 var tickHtml = isVerified ? BLUE_TICK_SVG : '';
+                var ownerTag = isAdminAccount ? OWNER_BADGE_HTML : '';
 
                 html += `
                     <div class="admin-user-row ${isBanned ? 'is-banned' : ''}">
@@ -1465,6 +1728,7 @@
                                 <div class="admin-user-name">
                                     <span>${escapeHtml(fullName)}</span>
                                     ${tickHtml}
+                                    ${ownerTag}
                                 </div>
                                 <div class="admin-user-email">${escapeHtml(email)}</div>
                             </div>
@@ -1479,7 +1743,7 @@
                             </div>
                             <div class="switch-col">
                                 <span class="switch-label-txt" style="color:${isBanned ? '#ff4757' : 'var(--text-light)'};">Ban</span>
-                                <label class="vip-toggle-switch ban-switch" title="${isAdminAccount ? 'Admin Protected' : 'Ban / Unban Switch'}">
+                                <label class="vip-toggle-switch ban-switch" title="${isAdminAccount ? 'Owner Protected' : 'Ban / Unban Switch'}">
                                     <input type="checkbox" ${isBanned ? 'checked' : ''} ${isAdminAccount ? 'disabled' : ''} onchange="toggleUserBan('${uid}', this.checked)" />
                                     <span class="vip-toggle-slider"></span>
                                 </label>
@@ -1524,6 +1788,8 @@
             document.getElementById('userMenuDropdown').style.display = 'none';
             document.getElementById('admin-modal').style.display = 'flex';
             initUsersRealtimeSync(true);
+            renderAdminPostsManageList();
+            renderAdminSlidersManageList();
         }
 
         function switchAdminTab(tabName) {
@@ -1535,9 +1801,11 @@
             if(tabName === 'tabPost') {
                 document.getElementById('btnTabPost').classList.add('active');
                 document.getElementById('adminTabPost').style.display = 'block';
+                renderAdminPostsManageList();
             } else if(tabName === 'tabSlider') {
                 document.getElementById('btnTabSlider').classList.add('active');
                 document.getElementById('adminTabSlider').style.display = 'block';
+                renderAdminSlidersManageList();
             } else if(tabName === 'tabUsers') {
                 document.getElementById('btnTabUsers').classList.add('active');
                 document.getElementById('adminTabUsers').style.display = 'block';
@@ -1569,7 +1837,6 @@
             }).then(function() {
                 btn.innerText = 'PUBLISH CONTENT'; btn.disabled = false;
                 alert('VIP Content Published Successfully!');
-                closeModalDirect('admin-modal');
                 document.getElementById('admPostTitle').value = '';
                 document.getElementById('admPostMediaUrl').value = '';
                 document.getElementById('admPostLink').value = '';
@@ -1595,7 +1862,6 @@
             }).then(function() {
                 btn.innerText = 'ADD TO SLIDER'; btn.disabled = false;
                 alert('Slide Added Successfully!');
-                closeModalDirect('admin-modal');
                 document.getElementById('admSliderTitle').value = '';
                 document.getElementById('admSliderImgUrl').value = '';
                 document.getElementById('admSliderUrl').value = '';
@@ -1605,56 +1871,122 @@
             });
         }
 
-        // ================= DYNAMIC POSTS & CARDS =================
+        // ================= DYNAMIC POSTS & ADMIN DELETE =================
         function setupCards() {
-            db.ref('vip_dynamic_posts').on('child_added', function(snapshot) {
-                var item = snapshot.val();
-                var rawId = snapshot.key;
-                var cleanId = getCleanId(rawId);
-                if(document.querySelector('.vip-card[data-id="' + cleanId + '"]')) return;
+            db.ref('vip_dynamic_posts').on('value', function(snapshot) {
+                var data = snapshot.val() || {};
+                allPostsCache = data;
+                renderAdminPostsManageList();
 
                 var grid = document.getElementById('vipGrid');
-                var card = document.createElement('div');
-                card.className = 'vip-card';
-                card.setAttribute('data-id', cleanId);
-                card.setAttribute('data-category', item.category);
+                if (!grid) return;
+                grid.innerHTML = '';
 
-                var isVideo = (item.category === 'VIDEO');
-                var isFile = (item.category === 'FILE');
-                var mediaPreview = '';
+                var keys = Object.keys(data);
+                keys.reverse(); // Newest first
 
-                if (isVideo) {
-                    mediaPreview = '<video src="' + item.mediaUrl + '" preload="metadata" muted playsinline style="width:100%; height:100%; object-fit:cover;"></video><div class="play-overlay-icon">&#9658;</div>';
-                } else if (isFile) {
-                    mediaPreview = '<div class="file-preview-placeholder"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>VIP DOCUMENT / FILE</span></div>';
-                } else {
-                    mediaPreview = '<img src="' + item.mediaUrl + '" alt="Preview" />';
-                }
+                keys.forEach(function(rawId) {
+                    var item = data[rawId];
+                    var cleanId = getCleanId(rawId);
 
-                var safeTitle = (item.title || 'VIP Content').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-                var safeUrl = (item.downloadLink || item.mediaUrl || '').replace(/'/g, "\\'");
+                    var card = document.createElement('div');
+                    card.className = 'vip-card';
+                    card.setAttribute('data-id', cleanId);
+                    card.setAttribute('data-category', item.category);
 
-                card.innerHTML = `
-                    <div class="media-preview-box" onclick="handleMediaClick(this, '${cleanId}')">
-                        <span class="badge-type">${item.category}</span>
-                        ${mediaPreview}
-                    </div>
-                    <div class="hidden-post-body" style="display:none;">
-                        <a href="${item.downloadLink || item.mediaUrl}">Download</a>
-                        <video src="${item.mediaUrl}"></video>
-                    </div>
-                    <h3 class="card-title"><a href="javascript:void(0)">${escapeHtml(item.title)}</a></h3>
-                    <div class="card-meta">VIP Verified Direct Access</div>
-                    <button class="btn-gold-action" onclick="handleActionClick(this, '${cleanId}', '${safeUrl}')">DOWNLOAD</button>
-                    <div class="vip-stats-row">
-                        <div class="vip-stat" onclick="incrementView('${cleanId}')">👁 <span class="view-num">0</span></div>
-                        <div class="vip-stat like-btn" onclick="toggleLike(this, '${cleanId}')">♥ <span class="like-num">0</span></div>
-                        <div class="vip-stat" onclick="openCommentsModal('${cleanId}')">💬 <span class="comment-num">0</span></div>
-                        <div class="vip-stat" onclick="shareLink('${safeTitle}', window.location.href, '${cleanId}')">&#10150; <span class="share-num">0</span></div>
+                    var isVideo = (item.category === 'VIDEO');
+                    var isFile = (item.category === 'FILE');
+                    var mediaPreview = '';
+
+                    if (isVideo) {
+                        mediaPreview = '<video src="' + escapeHtml(item.mediaUrl) + '" preload="metadata" muted playsinline style="width:100%; height:100%; object-fit:cover;"></video><div class="play-overlay-icon">&#9658;</div>';
+                    } else if (isFile) {
+                        mediaPreview = '<div class="file-preview-placeholder"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg><span>VIP DOCUMENT / FILE</span></div>';
+                    } else {
+                        mediaPreview = '<img src="' + escapeHtml(item.mediaUrl) + '" alt="Preview" />';
+                    }
+
+                    var safeTitle = (item.title || 'VIP Content').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                    var safeUrl = (item.downloadLink || item.mediaUrl || '').replace(/'/g, "\\'");
+
+                    card.innerHTML = `
+                        <div class="media-preview-box" onclick="handleMediaClick(this, '${cleanId}')">
+                            <span class="badge-type">${escapeHtml(item.category)}</span>
+                            ${mediaPreview}
+                        </div>
+                        <div class="hidden-post-body" style="display:none;">
+                            <a href="${escapeHtml(item.downloadLink || item.mediaUrl)}">Download</a>
+                            <video src="${escapeHtml(item.mediaUrl)}"></video>
+                        </div>
+                        <h3 class="card-title"><a href="javascript:void(0)">${escapeHtml(item.title)}</a></h3>
+                        <div class="card-meta">VIP Verified Direct Access</div>
+                        <button class="btn-gold-action" onclick="handleActionClick(this, '${cleanId}', '${safeUrl}')">DOWNLOAD</button>
+                        <div class="vip-stats-row">
+                            <div class="vip-stat" onclick="incrementView('${cleanId}')">👁 <span class="view-num">0</span></div>
+                            <div class="vip-stat like-btn" onclick="toggleLike(this, '${cleanId}')">♥ <span class="like-num">0</span></div>
+                            <div class="vip-stat" onclick="openCommentsModal('${cleanId}')">💬 <span class="comment-num">0</span></div>
+                            <div class="vip-stat" onclick="shareLink('${safeTitle}', window.location.href, '${cleanId}')">&#10150; <span class="share-num">0</span></div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                    attachCardRealtime(card, cleanId);
+                });
+            });
+        }
+
+        function renderAdminPostsManageList() {
+            var container = document.getElementById('adminPostsManageList');
+            var countEl = document.getElementById('adminPostCount');
+            if (!container) return;
+
+            var keys = Object.keys(allPostsCache);
+            if (countEl) countEl.innerText = keys.length;
+
+            if (!keys.length) {
+                container.innerHTML = '<p style="font-size:11px; color:var(--text-light);">No published posts found.</p>';
+                return;
+            }
+
+            keys.reverse();
+            var html = '';
+            keys.forEach(function(rawId) {
+                var p = allPostsCache[rawId] || {};
+                var thumbUrl = (p.category === 'PHOTO' || p.category === 'APP') ? p.mediaUrl : '';
+                var thumbHtml = thumbUrl
+                    ? `<img class="admin-manage-thumb" src="${escapeHtml(thumbUrl)}" alt="Post" />`
+                    : `<div class="admin-manage-thumb" style="display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:var(--gold-primary);">${escapeHtml(p.category || 'POST')}</div>`;
+
+                html += `
+                    <div class="admin-manage-item">
+                        <div class="admin-manage-item-info">
+                            ${thumbHtml}
+                            <div class="admin-manage-text">
+                                <div class="admin-manage-name">${escapeHtml(p.title || 'Untitled Post')}</div>
+                                <div class="admin-manage-sub">${escapeHtml(p.category || 'FILE')}</div>
+                            </div>
+                        </div>
+                        <button class="btn-delete-item" onclick="deleteAdminPost('${rawId}')">DELETE</button>
                     </div>
                 `;
-                grid.insertBefore(card, grid.firstChild);
-                attachCardRealtime(card, cleanId);
+            });
+            container.innerHTML = html;
+        }
+
+        function deleteAdminPost(rawId) {
+            var currentUser = auth.currentUser;
+            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                alert('Unauthorized action.');
+                return;
+            }
+            if (!confirm('Delete this post and its Firebase links/stats permanently?')) return;
+
+            var cleanId = getCleanId(rawId);
+            db.ref('vip_dynamic_posts/' + rawId).remove().then(function() {
+                if (cleanId) {
+                    db.ref('vip_posts/' + cleanId).remove().catch(function(){});
+                }
+            }).catch(function(err) {
+                alert('Error deleting post: ' + err.message);
             });
         }
 
@@ -1995,11 +2327,149 @@
             });
         }
 
-        // ================= COMMENTS SYSTEM (WITH BLUE TICK BADGE) =================
+        // ================= COMMENTS SYSTEM (SWIPE/HOLD REPLY + OWNER BADGE + LIKES) =================
+        function setReplyTarget(commentId, userName, text) {
+            activeReplyTarget = {
+                commentId: commentId,
+                userName: userName,
+                text: text
+            };
+            var banner = document.getElementById('replyPreviewBanner');
+            var previewText = document.getElementById('replyPreviewText');
+            var inp = document.getElementById('commentInput');
+
+            if (banner && previewText) {
+                previewText.innerHTML = 'Replying to <b>' + escapeHtml(userName) + '</b>: ' + escapeHtml(text);
+                banner.style.display = 'flex';
+            }
+            if (inp) {
+                inp.placeholder = 'Reply to ' + userName + '...';
+                inp.focus();
+            }
+        }
+
+        function cancelReplyMode() {
+            activeReplyTarget = null;
+            var banner = document.getElementById('replyPreviewBanner');
+            var inp = document.getElementById('commentInput');
+            if (banner) banner.style.display = 'none';
+            if (inp) inp.placeholder = 'Write a comment...';
+        }
+
+        function attachSwipeReplyGesture(element, commentId, userName, text) {
+            var startX = 0;
+            var startY = 0;
+            var currentX = 0;
+            var isSwiping = false;
+            var holdTimer = null;
+            var indicator = element.querySelector('.cm-swipe-indicator');
+
+            // Touch (Mobile Hold & Slide Right)
+            element.addEventListener('touchstart', function(e) {
+                if (e.touches.length !== 1) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+                currentX = 0;
+                isSwiping = false;
+
+                holdTimer = setTimeout(function() {
+                    if (navigator.vibrate) { try { navigator.vibrate(25); } catch(err){} }
+                }, 250);
+            }, { passive: true });
+
+            element.addEventListener('touchmove', function(e) {
+                if (e.touches.length !== 1) return;
+                var diffX = e.touches[0].clientX - startX;
+                var diffY = Math.abs(e.touches[0].clientY - startY);
+
+                if (diffY > 20 && !isSwiping) {
+                    clearTimeout(holdTimer);
+                    return;
+                }
+
+                if (diffX > 10) {
+                    isSwiping = true;
+                    clearTimeout(holdTimer);
+                    currentX = Math.min(diffX, 65);
+                    element.style.transform = 'translateX(' + currentX + 'px)';
+                    if (indicator) {
+                        indicator.style.opacity = Math.min(currentX / 45, 1);
+                    }
+                }
+            }, { passive: true });
+
+            element.addEventListener('touchend', function() {
+                clearTimeout(holdTimer);
+                if (currentX >= 45) {
+                    setReplyTarget(commentId, userName, text);
+                }
+                element.style.transform = 'translateX(0px)';
+                if (indicator) indicator.style.opacity = '0';
+                isSwiping = false;
+                currentX = 0;
+            });
+
+            // Desktop Mouse Drag Support
+            var isMouseDown = false;
+            element.addEventListener('mousedown', function(e) {
+                if (e.target.closest('.cm-action-btn')) return;
+                isMouseDown = true;
+                startX = e.clientX;
+                currentX = 0;
+            });
+
+            element.addEventListener('mousemove', function(e) {
+                if (!isMouseDown) return;
+                var diffX = e.clientX - startX;
+                if (diffX > 8) {
+                    currentX = Math.min(diffX, 65);
+                    element.style.transform = 'translateX(' + currentX + 'px)';
+                    if (indicator) indicator.style.opacity = Math.min(currentX / 45, 1);
+                }
+            });
+
+            var endMouseSwipe = function() {
+                if (!isMouseDown) return;
+                if (currentX >= 45) {
+                    setReplyTarget(commentId, userName, text);
+                }
+                element.style.transform = 'translateX(0px)';
+                if (indicator) indicator.style.opacity = '0';
+                isMouseDown = false;
+                currentX = 0;
+            };
+            element.addEventListener('mouseup', endMouseSwipe);
+            element.addEventListener('mouseleave', endMouseSwipe);
+        }
+
+        function toggleCommentLike(commentId) {
+            var user = auth.currentUser;
+            if (!user) {
+                alert('Please log in to like a comment!');
+                openAuthModal();
+                return;
+            }
+            if (!activeCommentPostId || !commentId) return;
+
+            var userLikeRef = db.ref('vip_posts/' + activeCommentPostId + '/comments/' + commentId + '/userLikes/' + user.uid);
+            var likeCountRef = db.ref('vip_posts/' + activeCommentPostId + '/comments/' + commentId + '/likes');
+
+            userLikeRef.once('value', function(snap) {
+                if (snap.exists()) {
+                    userLikeRef.remove();
+                    likeCountRef.transaction(function(c) { return (c && c > 0) ? c - 1 : 0; });
+                } else {
+                    userLikeRef.set(true);
+                    likeCountRef.transaction(function(c) { return (c || 0) + 1; });
+                }
+            });
+        }
+
         function openCommentsModal(id) {
             if (activeCommentPostId) {
                 db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
             }
+            cancelReplyMode();
             activeCommentPostId = getCleanId(id);
             var container = document.getElementById('commentListContainer');
             container.innerHTML = '<p style="text-align:center; padding-top:20px; color:var(--text-light); font-size:12px;">Loading comments...</p>';
@@ -2010,23 +2480,66 @@
                     container.innerHTML = '<p style="text-align:center; padding-top:20px; color:var(--text-light); font-size:12px;">No comments yet. Write yours below!</p>';
                     return;
                 }
+                var currentUser = auth.currentUser;
+
                 snap.forEach(function(child) {
+                    var commentId = child.key;
                     var c = child.val();
                     var item = document.createElement('div');
                     item.className = 'cm-user-item';
+
                     var displayName = c.userName || 'VIP Member';
                     if (displayName.indexOf('@') > -1) displayName = displayName.split('@')[0];
 
                     var liveUser = c.userId ? allUsersCache[c.userId] : null;
                     var isVerified = liveUser ? !!liveUser.isVerified : !!c.isVerified;
+                    var isOwner = !!c.isOwner || (liveUser && liveUser.email && liveUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+
                     var tickBadge = isVerified ? BLUE_TICK_SVG : '';
+                    var ownerBadge = isOwner ? OWNER_BADGE_HTML : '';
+
+                    var replyQuoteHtml = '';
+                    if (c.replyToName && c.replyToText) {
+                        replyQuoteHtml = `
+                            <div class="cm-reply-quote">
+                                <b>&#8617; Replying to ${escapeHtml(c.replyToName)}</b>
+                                <span>${escapeHtml(c.replyToText)}</span>
+                            </div>
+                        `;
+                    }
+
+                    var likeCount = c.likes || 0;
+                    var isLikedByMe = (currentUser && c.userLikes && c.userLikes[currentUser.uid]) ? true : false;
 
                     item.innerHTML = `
+                        <div class="cm-swipe-indicator">&#8617;</div>
                         <img class="cm-user-avatar" src="${escapeHtml(c.userPhoto || 'https://via.placeholder.com/34?text=U')}" />
                         <div class="cm-user-content">
-                            <div class="cm-user-name">${escapeHtml(displayName)}${tickBadge}</div>
+                            <div class="cm-user-name">
+                                <span>${escapeHtml(displayName)}</span>
+                                ${tickBadge}
+                                ${ownerBadge}
+                            </div>
+                            ${replyQuoteHtml}
                             <div class="cm-user-text">${escapeHtml(c.text)}</div>
+                            <div class="cm-actions-bar">
+                                <span class="cm-action-btn ${isLikedByMe ? 'liked' : ''}" onclick="toggleCommentLike('${commentId}')">
+                                    ♥ <span>${likeCount}</span>
+                                </span>
+                                <span class="cm-action-btn reply-trigger-btn">
+                                    &#8617; Reply
+                                </span>
+                            </div>
                         </div>`;
+
+                    var replyBtn = item.querySelector('.reply-trigger-btn');
+                    if (replyBtn) {
+                        replyBtn.onclick = function() {
+                            setReplyTarget(commentId, displayName, c.text);
+                        };
+                    }
+
+                    attachSwipeReplyGesture(item, commentId, displayName, c.text);
                     container.appendChild(item);
                 });
                 container.scrollTop = container.scrollHeight;
@@ -2041,9 +2554,11 @@
             if(!user) { alert('Please log in with VIP account to comment.'); openAuthModal(); return; }
             if(!txt || !activeCommentPostId) return;
 
+            var isOwnerAccount = (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+
             db.ref('users/' + user.uid).once('value').then(function(snap) {
                 var uData = snap.val() || {};
-                if (uData.isBanned) {
+                if (uData.isBanned && !isOwnerAccount) {
                     alert('Your account has been banned by the Admin.');
                     auth.signOut();
                     return;
@@ -2051,20 +2566,32 @@
                 var name = (uData.firstName ? (uData.firstName + (uData.surname ? ' ' + uData.surname : '')) : (user.displayName || user.email.split('@')[0]));
                 var photo = uData.profilePhotoURL || 'https://via.placeholder.com/34?text=U';
 
-                var newRef = db.ref('vip_posts/' + activeCommentPostId + '/comments').push();
-                newRef.set({
+                var commentPayload = {
                     text: txt,
                     userId: user.uid,
                     userName: name,
                     userPhoto: photo,
                     isVerified: !!uData.isVerified,
+                    isOwner: isOwnerAccount,
+                    likes: 0,
                     timestamp: firebase.database.ServerValue.TIMESTAMP
+                };
+
+                if (activeReplyTarget) {
+                    commentPayload.replyToId = activeReplyTarget.commentId;
+                    commentPayload.replyToName = activeReplyTarget.userName;
+                    commentPayload.replyToText = activeReplyTarget.text;
+                }
+
+                var newRef = db.ref('vip_posts/' + activeCommentPostId + '/comments').push();
+                newRef.set(commentPayload).then(function() {
+                    inp.value = '';
+                    cancelReplyMode();
                 });
-                inp.value = '';
             });
         }
 
-        // ================= AUTH ENGINE (WITH BAN CHECK & BLUE TICK BADGE) =================
+        // ================= AUTH ENGINE (WITH BAN CHECK, BLUE TICK & OWNER BADGE) =================
         auth.onAuthStateChanged(function(user) {
             var btn = document.getElementById('authTriggerBtn');
             var avatarWrap = document.getElementById('avatarWrapper');
@@ -2085,7 +2612,6 @@
                 currentUserListenerRef.on('value', function(snap) {
                     var data = snap.val();
 
-                    // Auto-register profile in DB if missing
                     if (!data) {
                         var defaultName = isAdmin ? 'Jannatul' : (user.email ? user.email.split('@')[0] : 'VIP');
                         var defaultSurname = isAdmin ? 'Hossain' : '';
@@ -2101,7 +2627,6 @@
                         return;
                     }
 
-                    // Force logout if banned by Admin
                     if (data && data.isBanned && !isAdmin) {
                         auth.signOut().then(function() {
                             alert('Your account has been banned by the Admin.');
@@ -2121,11 +2646,12 @@
                     var fullName = (data && data.firstName)
                         ? (data.firstName + (data.surname ? ' ' + data.surname : ''))
                         : (user.email ? user.email.split('@')[0] : 'VIP Member');
-                    dropdownHeader.innerHTML = escapeHtml(fullName) + (isVerified ? BLUE_TICK_SVG : '');
+                    dropdownHeader.innerHTML = '<span>' + escapeHtml(fullName) + '</span>' + (isVerified ? BLUE_TICK_SVG : '') + (isAdmin ? OWNER_BADGE_HTML : '');
                 });
 
-                // Start syncing all users list once authenticated
-                initUsersRealtimeSync(true);
+                if (isAdmin) {
+                    initUsersRealtimeSync(true);
+                }
 
                 document.querySelectorAll('.vip-card').forEach(function(card) {
                     var cId = card.getAttribute('data-id');
@@ -2314,9 +2840,12 @@
             var modal = document.getElementById(id);
             if(modal) modal.style.display = 'none';
             if(id === 'media-viewer-modal') document.getElementById('mediaModalBody').innerHTML = '';
-            if(id === 'comment-modal' && activeCommentPostId) {
-                db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
-                activeCommentPostId = null;
+            if(id === 'comment-modal') {
+                cancelReplyMode();
+                if (activeCommentPostId) {
+                    db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
+                    activeCommentPostId = null;
+                }
             }
         }
 
@@ -2330,7 +2859,6 @@
             initSlider();
             setupCards();
             renderCustomSocialLinks();
-            initUsersRealtimeSync(false);
         };
     </script>
 </body>
