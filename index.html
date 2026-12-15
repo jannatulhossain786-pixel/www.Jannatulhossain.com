@@ -41,9 +41,10 @@
             font-family: 'Montserrat', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        button, a, .filter-tab, .admin-tab-btn, .vip-stat, .bottom-nav-item, .modal-close, .user-dropdown-item, .vip-toggle-switch, .cm-action-btn, .cm-user-item {
+        button, a, .filter-tab, .admin-tab-btn, .vip-stat, .bottom-nav-item, .modal-close, .user-dropdown-item, .vip-toggle-switch, .cm-action-btn, .cm-user-item, .cm-sheet-btn {
             user-select: none;
             -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
         html, body { 
             background-color: var(--bg-dark); 
@@ -587,15 +588,20 @@
         .gender-box-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
         .gender-radio { flex: 1; background: var(--input-bg); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
 
-        /* Comment & Reply & Like Styles (Instagram / Facebook Style) */
+        /* Comment, Reply, Like & Hold Action Sheet Styles */
         .cm-user-item { 
             display: flex; 
             gap: 10px; 
             margin-bottom: 12px; 
             align-items: flex-start; 
             position: relative;
-            transition: transform 0.18s ease-out;
+            transition: transform 0.18s ease-out, background-color 0.15s;
             touch-action: pan-y;
+            border-radius: 12px;
+        }
+        .cm-user-item.holding-active .cm-user-content {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
         }
         .cm-swipe-indicator {
             position: absolute;
@@ -617,7 +623,7 @@
             pointer-events: none;
         }
         .cm-user-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold-primary); flex-shrink: 0; }
-        .cm-user-content { background: var(--input-bg); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px 12px; flex: 1; min-width: 0; text-align: left; }
+        .cm-user-content { background: var(--input-bg); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px 12px; flex: 1; min-width: 0; text-align: left; transition: border-color 0.2s, box-shadow 0.2s; }
         .cm-user-name { font-size: 11.5px; font-weight: 700; color: var(--gold-light); margin-bottom: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
         .cm-reply-quote {
             background: rgba(212, 175, 55, 0.08);
@@ -635,6 +641,12 @@
             margin-bottom: 1px;
         }
         .cm-user-text { font-size: 12.5px; color: var(--text-main); line-height: 1.4; word-wrap: break-word; }
+        .cm-edited-tag {
+            font-size: 9.5px;
+            color: var(--text-light);
+            font-style: italic;
+            margin-left: 5px;
+        }
         .cm-actions-bar {
             display: flex;
             align-items: center;
@@ -688,6 +700,84 @@
             cursor: pointer;
             padding: 0 4px;
             line-height: 1;
+        }
+
+        /* Hold Action Menu Modal (Edit / Delete / Copy) */
+        .cm-hold-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px);
+            z-index: 100005;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .cm-hold-card {
+            background: var(--card-dark);
+            border: 1px solid var(--gold-primary);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 290px;
+            padding: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), var(--gold-glow);
+            animation: popScaleIn 0.16s ease-out;
+        }
+        @keyframes popScaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .cm-hold-preview {
+            font-size: 11px;
+            color: var(--text-light);
+            background: var(--input-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            max-height: 56px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: left;
+        }
+        .cm-hold-preview b {
+            color: var(--gold-light);
+            display: block;
+            font-size: 10.5px;
+            margin-bottom: 2px;
+        }
+        .cm-sheet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .cm-sheet-btn {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .cm-sheet-btn:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .cm-sheet-btn.danger {
+            color: #ff4757;
+            border-color: rgba(255, 71, 87, 0.3);
+        }
+        .cm-sheet-btn.danger:hover {
+            background: rgba(255, 71, 87, 0.12);
+            border-color: #ff4757;
         }
 
         /* Dropdown Menu */
@@ -1332,28 +1422,39 @@
         </div>
     </div>
 
-    <!-- Comments Modal (Swipe/Hold Reply + Owner Badge + Comment Likes) -->
+    <!-- Comments Modal (Hold Menu: Edit/Delete/Copy + Swipe Reply + Owner Badge + Comment Likes) -->
     <div class="vip-modal-overlay" id="comment-modal" onclick='closeModal(event, "comment-modal")'>
         <div class="vip-modal-box" onclick="event.stopPropagation()">
             <div class="modal-head">
                 <div>
                     <span class="modal-title">VIP Discussion</span>
-                    <div style="font-size:9.5px; color:var(--text-light); margin-top:2px;">Hold &amp; slide right on any comment to reply</div>
+                    <div style="font-size:9.5px; color:var(--text-light); margin-top:2px;">Slide right to reply &bull; Hold comment for Edit / Delete / Copy</div>
                 </div>
                 <span class="modal-close" onclick='closeModalDirect("comment-modal")'>&#215;</span>
             </div>
             <div id="commentListContainer" style="min-height:160px; max-height:280px; overflow-y:auto; margin-bottom:10px; padding-right:2px;"></div>
             
-            <!-- Active Reply Preview Box -->
+            <!-- Active Reply / Edit Preview Box -->
             <div class="reply-preview-banner" id="replyPreviewBanner">
                 <div class="reply-preview-text" id="replyPreviewText">Replying to <b>User</b></div>
-                <span class="reply-cancel-btn" onclick="cancelReplyMode()" title="Cancel Reply">&#215;</span>
+                <span class="reply-cancel-btn" onclick="cancelCommentModes()" title="Cancel">&#215;</span>
             </div>
 
             <div style="display:flex; gap:8px;">
                 <input id="commentInput" onkeydown="if(event.key==='Enter') submitRealComment();" placeholder="Write a comment..." style="flex:1; padding:10px 14px; background:var(--input-bg); border:1px solid var(--card-border); border-radius:20px; color:var(--text-main); outline:none; font-size:12px;" type="text" />
-                <button onclick="submitRealComment()" style="background:var(--gold-gradient); color:#0a0b0e; border:none; padding:0 16px; border-radius:20px; font-weight:800; font-size:11px; cursor:pointer;">POST</button>
+                <button id="commentSubmitBtn" onclick="submitRealComment()" style="background:var(--gold-gradient); color:#0a0b0e; border:none; padding:0 16px; border-radius:20px; font-weight:800; font-size:11px; cursor:pointer;">POST</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Comment Long-Press Action Menu (Edit / Delete / Copy) -->
+    <div class="cm-hold-overlay" id="cmHoldActionModal" onclick="closeCommentHoldMenu()">
+        <div class="cm-hold-card" onclick="event.stopPropagation()">
+            <div class="cm-hold-preview" id="cmHoldPreviewBox">
+                <b>Comment</b>
+                <span>...</span>
+            </div>
+            <div class="cm-sheet-list" id="cmHoldOptionsList"></div>
         </div>
     </div>
 
@@ -1450,6 +1551,7 @@
         var ADMIN_EMAIL = "jannatulhossain786@gmail.com";
         var activeCommentPostId = null;
         var activeReplyTarget = null;
+        var activeEditCommentTarget = null;
         var allUsersCache = {};
         var allPostsCache = {};
         var allSlidersCache = {};
@@ -1883,7 +1985,7 @@
                 grid.innerHTML = '';
 
                 var keys = Object.keys(data);
-                keys.reverse(); // Newest first
+                keys.reverse();
 
                 keys.forEach(function(rawId) {
                     var item = data[rawId];
@@ -2327,8 +2429,9 @@
             });
         }
 
-        // ================= COMMENTS SYSTEM (SWIPE/HOLD REPLY + OWNER BADGE + LIKES) =================
+        // ================= COMMENTS SYSTEM (HOLD MENU: EDIT/DELETE/COPY + SWIPE REPLY + OWNER + LIKES) =================
         function setReplyTarget(commentId, userName, text) {
+            cancelCommentModes();
             activeReplyTarget = {
                 commentId: commentId,
                 userName: userName,
@@ -2337,6 +2440,7 @@
             var banner = document.getElementById('replyPreviewBanner');
             var previewText = document.getElementById('replyPreviewText');
             var inp = document.getElementById('commentInput');
+            var btn = document.getElementById('commentSubmitBtn');
 
             if (banner && previewText) {
                 previewText.innerHTML = 'Replying to <b>' + escapeHtml(userName) + '</b>: ' + escapeHtml(text);
@@ -2346,35 +2450,181 @@
                 inp.placeholder = 'Reply to ' + userName + '...';
                 inp.focus();
             }
+            if (btn) btn.innerText = 'REPLY';
         }
 
-        function cancelReplyMode() {
+        function startEditComment(commentId, currentText) {
+            cancelCommentModes();
+            activeEditCommentTarget = {
+                commentId: commentId,
+                oldText: currentText
+            };
+            var banner = document.getElementById('replyPreviewBanner');
+            var previewText = document.getElementById('replyPreviewText');
+            var inp = document.getElementById('commentInput');
+            var btn = document.getElementById('commentSubmitBtn');
+
+            if (banner && previewText) {
+                previewText.innerHTML = '<b>Editing Comment:</b> ' + escapeHtml(currentText);
+                banner.style.display = 'flex';
+            }
+            if (inp) {
+                inp.value = currentText;
+                inp.placeholder = 'Edit your comment...';
+                inp.focus();
+            }
+            if (btn) btn.innerText = 'SAVE';
+        }
+
+        function cancelCommentModes() {
             activeReplyTarget = null;
+            activeEditCommentTarget = null;
             var banner = document.getElementById('replyPreviewBanner');
             var inp = document.getElementById('commentInput');
+            var btn = document.getElementById('commentSubmitBtn');
             if (banner) banner.style.display = 'none';
-            if (inp) inp.placeholder = 'Write a comment...';
+            if (inp) {
+                inp.value = '';
+                inp.placeholder = 'Write a comment...';
+            }
+            if (btn) btn.innerText = 'POST';
         }
 
-        function attachSwipeReplyGesture(element, commentId, userName, text) {
+        function deleteUserComment(commentId) {
+            if (!activeCommentPostId || !commentId) return;
+            if (!confirm('Delete this comment?')) return;
+
+            if (activeEditCommentTarget && activeEditCommentTarget.commentId === commentId) {
+                cancelCommentModes();
+            }
+
+            db.ref('vip_posts/' + activeCommentPostId + '/comments/' + commentId).remove().catch(function(err) {
+                alert('Unable to delete comment: ' + err.message);
+            });
+        }
+
+        function copyCommentText(text) {
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    alert('Comment copied!');
+                }).catch(function() {
+                    fallbackCopyText(text);
+                });
+            } else {
+                fallbackCopyText(text);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            var tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                alert('Comment copied!');
+            } catch (e) {
+                prompt('Copy comment:', text);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function openCommentHoldMenu(commentId, commentData, displayName) {
+            var currentUser = auth.currentUser;
+            var isMyComment = (currentUser && commentData.userId === currentUser.uid);
+            var isOwnerAccount = (currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+
+            var modal = document.getElementById('cmHoldActionModal');
+            var previewBox = document.getElementById('cmHoldPreviewBox');
+            var listBox = document.getElementById('cmHoldOptionsList');
+            if (!modal || !previewBox || !listBox) return;
+
+            previewBox.innerHTML = '<b>' + escapeHtml(displayName) + '</b><span>' + escapeHtml(commentData.text) + '</span>';
+            listBox.innerHTML = '';
+
+            // 1. Edit Option (Only for the comment author)
+            if (isMyComment) {
+                var editBtn = document.createElement('button');
+                editBtn.className = 'cm-sheet-btn';
+                editBtn.innerHTML = '<span>&#9998;</span><span>Edit Comment</span>';
+                editBtn.onclick = function() {
+                    closeCommentHoldMenu();
+                    startEditComment(commentId, commentData.text);
+                };
+                listBox.appendChild(editBtn);
+            }
+
+            // 2. Copy Option (For everyone)
+            var copyBtn = document.createElement('button');
+            copyBtn.className = 'cm-sheet-btn';
+            copyBtn.innerHTML = '<span>&#128203;</span><span>Copy Comment</span>';
+            copyBtn.onclick = function() {
+                closeCommentHoldMenu();
+                copyCommentText(commentData.text);
+            };
+            listBox.appendChild(copyBtn);
+
+            // 3. Delete Option (For comment author OR Site Owner)
+            if (isMyComment || isOwnerAccount) {
+                var delBtn = document.createElement('button');
+                delBtn.className = 'cm-sheet-btn danger';
+                delBtn.innerHTML = '<span>&#128465;</span><span>Delete Comment</span>';
+                delBtn.onclick = function() {
+                    closeCommentHoldMenu();
+                    deleteUserComment(commentId);
+                };
+                listBox.appendChild(delBtn);
+            }
+
+            // 4. Cancel Option
+            var cancelBtn = document.createElement('button');
+            cancelBtn.className = 'cm-sheet-btn';
+            cancelBtn.style.justifyContent = 'center';
+            cancelBtn.style.color = 'var(--text-light)';
+            cancelBtn.innerText = 'Cancel';
+            cancelBtn.onclick = closeCommentHoldMenu;
+            listBox.appendChild(cancelBtn);
+
+            if (navigator.vibrate) { try { navigator.vibrate(30); } catch(err){} }
+            modal.style.display = 'flex';
+        }
+
+        function closeCommentHoldMenu() {
+            var modal = document.getElementById('cmHoldActionModal');
+            if (modal) modal.style.display = 'none';
+            document.querySelectorAll('.cm-user-item.holding-active').forEach(function(el) {
+                el.classList.remove('holding-active');
+            });
+        }
+
+        function attachCommentGestures(element, commentId, commentData, displayName) {
             var startX = 0;
             var startY = 0;
             var currentX = 0;
             var isSwiping = false;
+            var movedTooMuch = false;
             var holdTimer = null;
             var indicator = element.querySelector('.cm-swipe-indicator');
 
-            // Touch (Mobile Hold & Slide Right)
+            // Touch: Long-Press (Hold) -> Edit/Delete/Copy Menu | Slide Right -> Reply
             element.addEventListener('touchstart', function(e) {
                 if (e.touches.length !== 1) return;
+                if (e.target.closest('.cm-action-btn')) return;
+
                 startX = e.touches[0].clientX;
                 startY = e.touches[0].clientY;
                 currentX = 0;
                 isSwiping = false;
+                movedTooMuch = false;
+                element.classList.add('holding-active');
 
                 holdTimer = setTimeout(function() {
-                    if (navigator.vibrate) { try { navigator.vibrate(25); } catch(err){} }
-                }, 250);
+                    if (!isSwiping && !movedTooMuch) {
+                        element.classList.remove('holding-active');
+                        openCommentHoldMenu(commentId, commentData, displayName);
+                    }
+                }, 480);
             }, { passive: true });
 
             element.addEventListener('touchmove', function(e) {
@@ -2382,14 +2632,16 @@
                 var diffX = e.touches[0].clientX - startX;
                 var diffY = Math.abs(e.touches[0].clientY - startY);
 
-                if (diffY > 20 && !isSwiping) {
+                if (Math.abs(diffX) > 8 || diffY > 8) {
+                    movedTooMuch = true;
                     clearTimeout(holdTimer);
-                    return;
+                    element.classList.remove('holding-active');
                 }
 
-                if (diffX > 10) {
+                if (diffY > 20 && !isSwiping) return;
+
+                if (diffX > 12) {
                     isSwiping = true;
-                    clearTimeout(holdTimer);
                     currentX = Math.min(diffX, 65);
                     element.style.transform = 'translateX(' + currentX + 'px)';
                     if (indicator) {
@@ -2400,8 +2652,9 @@
 
             element.addEventListener('touchend', function() {
                 clearTimeout(holdTimer);
+                element.classList.remove('holding-active');
                 if (currentX >= 45) {
-                    setReplyTarget(commentId, userName, text);
+                    setReplyTarget(commentId, displayName, commentData.text);
                 }
                 element.style.transform = 'translateX(0px)';
                 if (indicator) indicator.style.opacity = '0';
@@ -2409,19 +2662,41 @@
                 currentX = 0;
             });
 
-            // Desktop Mouse Drag Support
+            element.addEventListener('touchcancel', function() {
+                clearTimeout(holdTimer);
+                element.classList.remove('holding-active');
+                element.style.transform = 'translateX(0px)';
+                if (indicator) indicator.style.opacity = '0';
+            });
+
+            // Desktop Right-Click or Long Mouse Press Support
+            element.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                openCommentHoldMenu(commentId, commentData, displayName);
+            });
+
             var isMouseDown = false;
+            var mouseHoldTimer = null;
             element.addEventListener('mousedown', function(e) {
-                if (e.target.closest('.cm-action-btn')) return;
+                if (e.button !== 0 || e.target.closest('.cm-action-btn')) return;
                 isMouseDown = true;
                 startX = e.clientX;
                 currentX = 0;
+                mouseHoldTimer = setTimeout(function() {
+                    if (isMouseDown && currentX < 10) {
+                        isMouseDown = false;
+                        openCommentHoldMenu(commentId, commentData, displayName);
+                    }
+                }, 500);
             });
 
             element.addEventListener('mousemove', function(e) {
                 if (!isMouseDown) return;
                 var diffX = e.clientX - startX;
-                if (diffX > 8) {
+                if (Math.abs(diffX) > 6) {
+                    clearTimeout(mouseHoldTimer);
+                }
+                if (diffX > 10) {
                     currentX = Math.min(diffX, 65);
                     element.style.transform = 'translateX(' + currentX + 'px)';
                     if (indicator) indicator.style.opacity = Math.min(currentX / 45, 1);
@@ -2429,9 +2704,10 @@
             });
 
             var endMouseSwipe = function() {
+                clearTimeout(mouseHoldTimer);
                 if (!isMouseDown) return;
                 if (currentX >= 45) {
-                    setReplyTarget(commentId, userName, text);
+                    setReplyTarget(commentId, displayName, commentData.text);
                 }
                 element.style.transform = 'translateX(0px)';
                 if (indicator) indicator.style.opacity = '0';
@@ -2469,7 +2745,7 @@
             if (activeCommentPostId) {
                 db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
             }
-            cancelReplyMode();
+            cancelCommentModes();
             activeCommentPostId = getCleanId(id);
             var container = document.getElementById('commentListContainer');
             container.innerHTML = '<p style="text-align:center; padding-top:20px; color:var(--text-light); font-size:12px;">Loading comments...</p>';
@@ -2497,6 +2773,7 @@
 
                     var tickBadge = isVerified ? BLUE_TICK_SVG : '';
                     var ownerBadge = isOwner ? OWNER_BADGE_HTML : '';
+                    var editedTag = c.isEdited ? '<span class="cm-edited-tag">(edited)</span>' : '';
 
                     var replyQuoteHtml = '';
                     if (c.replyToName && c.replyToText) {
@@ -2521,7 +2798,7 @@
                                 ${ownerBadge}
                             </div>
                             ${replyQuoteHtml}
-                            <div class="cm-user-text">${escapeHtml(c.text)}</div>
+                            <div class="cm-user-text">${escapeHtml(c.text)}${editedTag}</div>
                             <div class="cm-actions-bar">
                                 <span class="cm-action-btn ${isLikedByMe ? 'liked' : ''}" onclick="toggleCommentLike('${commentId}')">
                                     ♥ <span>${likeCount}</span>
@@ -2539,7 +2816,7 @@
                         };
                     }
 
-                    attachSwipeReplyGesture(item, commentId, displayName, c.text);
+                    attachCommentGestures(item, commentId, c, displayName);
                     container.appendChild(item);
                 });
                 container.scrollTop = container.scrollHeight;
@@ -2555,6 +2832,21 @@
             if(!txt || !activeCommentPostId) return;
 
             var isOwnerAccount = (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+
+            // Check if editing an existing comment
+            if (activeEditCommentTarget && activeEditCommentTarget.commentId) {
+                var editRef = db.ref('vip_posts/' + activeCommentPostId + '/comments/' + activeEditCommentTarget.commentId);
+                editRef.update({
+                    text: txt,
+                    isEdited: true,
+                    editedAt: firebase.database.ServerValue.TIMESTAMP
+                }).then(function() {
+                    cancelCommentModes();
+                }).catch(function(err) {
+                    alert('Error editing comment: ' + err.message);
+                });
+                return;
+            }
 
             db.ref('users/' + user.uid).once('value').then(function(snap) {
                 var uData = snap.val() || {};
@@ -2585,8 +2877,7 @@
 
                 var newRef = db.ref('vip_posts/' + activeCommentPostId + '/comments').push();
                 newRef.set(commentPayload).then(function() {
-                    inp.value = '';
-                    cancelReplyMode();
+                    cancelCommentModes();
                 });
             });
         }
@@ -2841,7 +3132,8 @@
             if(modal) modal.style.display = 'none';
             if(id === 'media-viewer-modal') document.getElementById('mediaModalBody').innerHTML = '';
             if(id === 'comment-modal') {
-                cancelReplyMode();
+                closeCommentHoldMenu();
+                cancelCommentModes();
                 if (activeCommentPostId) {
                     db.ref('vip_posts/' + activeCommentPostId + '/comments').off();
                     activeCommentPostId = null;
