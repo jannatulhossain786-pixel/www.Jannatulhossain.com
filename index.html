@@ -34,7 +34,17 @@
             --input-bg: #f9f9fb;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button, a, .filter-tab, .admin-tab-btn, .vip-stat, .bottom-nav-item, .modal-close, .user-dropdown-item, .switch-wrap {
+            user-select: none;
+            -webkit-user-select: none;
+        }
         html, body { 
             background-color: var(--bg-dark); 
             color: var(--text-main); 
@@ -478,7 +488,7 @@
             font-size: 12px;
             color: var(--text-light);
         }
-        .vip-stat { cursor: pointer; display: flex; align-items: center; gap: 5px; user-select: none; transition: transform 0.15s; }
+        .vip-stat { cursor: pointer; display: flex; align-items: center; gap: 5px; transition: transform 0.15s; }
         .vip-stat:active { transform: scale(0.92); }
         .vip-stat.active-like { color: #ff4757; font-weight: 700; }
 
@@ -491,14 +501,14 @@
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 12px;
         }
         .vip-modal-box {
             background: var(--card-dark);
             border: 1px solid var(--card-border);
             border-radius: 16px;
-            width: 100%; max-width: 520px;
-            padding: 20px;
+            width: 100%; max-width: 540px;
+            padding: 18px;
             position: relative;
             box-shadow: var(--gold-glow);
             max-height: 90vh;
@@ -507,10 +517,10 @@
         .modal-head {
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
-        .modal-title { font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold-light); }
-        .modal-close { font-size: 24px; cursor: pointer; color: var(--text-light); line-height: 1; }
+        .modal-title { font-family: 'Cinzel', serif; font-size: 15px; color: var(--gold-light); }
+        .modal-close { font-size: 24px; cursor: pointer; color: var(--text-light); line-height: 1; padding: 0 4px; }
 
         /* Social Link Styling */
         .social-link-item {
@@ -582,15 +592,15 @@
         .user-dropdown-item:last-child { border: none; }
 
         /* Admin Tabs & User Management Styles */
-        .admin-nav-tabs { display: flex; gap: 6px; margin-bottom: 15px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
-        .admin-tab-btn { flex: 1; padding: 8px 6px; background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--text-light); font-size: 11px; font-weight: 700; border-radius: 6px; cursor: pointer; }
+        .admin-nav-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+        .admin-tab-btn { flex: 1; padding: 9px 6px; background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--text-light); font-size: 11px; font-weight: 700; border-radius: 8px; cursor: pointer; transition: 0.2s; }
         .admin-tab-btn.active { background: var(--gold-gradient); color: #0a0b0e; border-color: transparent; }
 
         .admin-stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .admin-stat-card {
             background: var(--input-bg);
@@ -614,34 +624,38 @@
         }
 
         .admin-user-list {
-            max-height: 310px;
+            max-height: 320px;
             overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding-right: 2px;
-        }
-        .admin-user-card {
-            background: var(--input-bg);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 10px 12px;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
-        .admin-user-card.is-banned {
-            border-color: rgba(255, 71, 87, 0.5);
-            background: rgba(255, 71, 87, 0.05);
-        }
-        .admin-user-top {
+
+        /* User Row with Side Toggle Switches */
+        .admin-user-row {
+            background: var(--input-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .admin-user-row.is-banned {
+            border-color: rgba(255, 71, 87, 0.55);
+            background: rgba(255, 71, 87, 0.06);
+        }
+        .admin-user-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex: 1;
+            min-width: 0;
         }
         .admin-user-avatar {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             object-fit: cover;
             border: 1.5px solid var(--gold-primary);
@@ -653,59 +667,99 @@
             text-align: left;
         }
         .admin-user-name {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--text-main);
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-        .admin-user-email {
-            font-size: 11px;
-            color: var(--text-light);
+            gap: 3px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .status-pill {
-            font-size: 9px;
-            font-weight: 800;
-            padding: 2px 6px;
-            border-radius: 4px;
-            text-transform: uppercase;
+        .admin-user-email {
+            font-size: 10.5px;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
         }
-        .status-pill.banned {
-            background: rgba(255, 71, 87, 0.2);
-            color: #ff4757;
-            border: 1px solid #ff4757;
-        }
-        .status-pill.verified {
-            background: rgba(29, 161, 242, 0.2);
-            color: #1da1f2;
-            border: 1px solid #1da1f2;
-        }
-        .admin-user-actions {
+
+        /* Side-by-Side Toggle Switches */
+        .admin-switches-group {
             display: flex;
-            gap: 8px;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
         }
-        .btn-adm-action {
-            flex: 1;
-            padding: 7px 8px;
-            border-radius: 6px;
-            font-size: 10px;
-            font-weight: 800;
+        .switch-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .switch-label-txt {
+            font-size: 9px;
+            font-weight: 700;
             text-transform: uppercase;
-            cursor: pointer;
-            border: none;
-            letter-spacing: 0.4px;
-            transition: opacity 0.2s;
+            letter-spacing: 0.3px;
+            color: var(--text-light);
         }
-        .btn-adm-action:hover { opacity: 0.88; }
-        .btn-verify-give { background: #1da1f2; color: #ffffff; }
-        .btn-verify-remove { background: transparent; border: 1px solid #1da1f2; color: #1da1f2; }
-        .btn-ban-user { background: #ff4757; color: #ffffff; }
-        .btn-unban-user { background: #2ed573; color: #0a0b0e; }
+        .vip-toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+            cursor: pointer;
+        }
+        .vip-toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .vip-toggle-slider {
+            position: absolute;
+            inset: 0;
+            background-color: #2b3040;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 22px;
+            transition: 0.28s ease;
+        }
+        body.light-mode .vip-toggle-slider {
+            background-color: #cfd4de;
+        }
+        .vip-toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            transition: 0.28s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+        /* Blue Tick Switch ON state */
+        .vip-toggle-switch.tick-switch input:checked + .vip-toggle-slider {
+            background-color: #1da1f2;
+            border-color: #1da1f2;
+            box-shadow: 0 0 8px rgba(29, 161, 242, 0.5);
+        }
+        /* Ban Switch ON state */
+        .vip-toggle-switch.ban-switch input:checked + .vip-toggle-slider {
+            background-color: #ff4757;
+            border-color: #ff4757;
+            box-shadow: 0 0 8px rgba(255, 71, 87, 0.5);
+        }
+        .vip-toggle-switch input:checked + .vip-toggle-slider:before {
+            transform: translateX(18px);
+        }
+        .vip-toggle-switch input:disabled + .vip-toggle-slider {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
 
         /* VIP Sticky Bottom Navigation */
         .vip-bottom-nav {
@@ -851,9 +905,9 @@
             </div>
             
             <div class="admin-nav-tabs">
-                <button class="admin-tab-btn active" onclick='switchAdminTab("tabPost")'>Create Post</button>
-                <button class="admin-tab-btn" onclick='switchAdminTab("tabSlider")'>Slider Setup</button>
-                <button class="admin-tab-btn" onclick='switchAdminTab("tabUsers")'>Users (<span id="tabUsersBadge">0</span>)</button>
+                <button class="admin-tab-btn active" id="btnTabPost" onclick='switchAdminTab("tabPost")'>Create Post</button>
+                <button class="admin-tab-btn" id="btnTabSlider" onclick='switchAdminTab("tabSlider")'>Slider Setup</button>
+                <button class="admin-tab-btn" id="btnTabUsers" onclick='switchAdminTab("tabUsers")'>Users (<span id="tabUsersBadge">0</span>)</button>
             </div>
 
             <!-- Tab 1: Create VIP Post -->
@@ -899,7 +953,7 @@
                 <button class="btn-gold-action" id="admSliderSaveBtn" onclick="saveAdminSlider()">ADD TO SLIDER</button>
             </div>
 
-            <!-- Tab 3: Users Management (Counting, Blue Tick Verify, Ban/Unban) -->
+            <!-- Tab 3: Users Management (Counting, Blue Tick Toggle Switch, Ban/Unban Toggle Switch) -->
             <div id="adminTabUsers" style="display:none;">
                 <div class="admin-stats-grid">
                     <div class="admin-stat-card">
@@ -1187,7 +1241,9 @@
         var ADMIN_EMAIL = "jannatulhossain786@gmail.com";
         var activeCommentPostId = null;
         var allUsersCache = {};
+        var usersSyncError = null;
         var currentUserListenerRef = null;
+        var usersListListenerAttached = false;
 
         var BLUE_TICK_SVG = '<span class="blue-tick-icon" title="Verified Account"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>';
 
@@ -1311,10 +1367,22 @@
         }
 
         // ================= ADMIN DASHBOARD & USER MANAGEMENT =================
-        function initUsersRealtimeSync() {
+        function initUsersRealtimeSync(forceRefresh) {
+            if (forceRefresh && usersListListenerAttached) {
+                db.ref('users').off();
+                usersListListenerAttached = false;
+            }
+            if (usersListListenerAttached) return;
+            usersListListenerAttached = true;
+
             db.ref('users').on('value', function(snap) {
+                usersSyncError = null;
                 allUsersCache = snap.val() || {};
                 updateAdminUserCounts();
+                renderAdminUsersList();
+            }, function(error) {
+                usersListListenerAttached = false;
+                usersSyncError = error.message || 'Permission denied';
                 renderAdminUsersList();
             });
         }
@@ -1345,6 +1413,14 @@
         function renderAdminUsersList() {
             var container = document.getElementById('adminUserListContainer');
             if (!container) return;
+
+            if (usersSyncError) {
+                container.innerHTML = '<div style="text-align:center; padding:16px; color:#ff4757; font-size:12px; border:1px dashed #ff4757; border-radius:10px;">' +
+                    '<b>Database Permission Error:</b> ' + escapeHtml(usersSyncError) + '<br/><br/>' +
+                    '<span style="color:var(--text-light); font-size:11px;">Firebase Console > Realtime Database > Rules mein <b>"users": { ".read": "auth != null" }</b> publish karein.</span>' +
+                    '</div>';
+                return;
+            }
 
             var searchInput = document.getElementById('adminUserSearchInput');
             var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
@@ -1379,42 +1455,35 @@
                 var isBanned = !!u.isBanned;
                 var isAdminAccount = (email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
                 var photo = u.profilePhotoURL || 'https://via.placeholder.com/40?text=VIP';
-
                 var tickHtml = isVerified ? BLUE_TICK_SVG : '';
-                var statusBadge = '';
-                if (isBanned) {
-                    statusBadge += '<span class="status-pill banned">Banned</span>';
-                }
-                if (isAdminAccount) {
-                    statusBadge += '<span class="status-pill verified" style="border-color:var(--gold-primary); color:var(--gold-light); background:rgba(212,175,55,0.15);">Admin</span>';
-                }
-
-                var verifyBtnHtml = isVerified
-                    ? '<button class="btn-adm-action btn-verify-remove" onclick="toggleUserVerification(\'' + uid + '\', false)">Remove Tick</button>'
-                    : '<button class="btn-adm-action btn-verify-give" onclick="toggleUserVerification(\'' + uid + '\', true)">Give Blue Tick</button>';
-
-                var banBtnHtml = isAdminAccount
-                    ? '<button class="btn-adm-action" disabled style="background:var(--border-subtle); color:var(--text-light); cursor:not-allowed;">Protected</button>'
-                    : (isBanned
-                        ? '<button class="btn-adm-action btn-unban-user" onclick="toggleUserBan(\'' + uid + '\', false)">Unban User</button>'
-                        : '<button class="btn-adm-action btn-ban-user" onclick="toggleUserBan(\'' + uid + '\', true)">Ban User</button>');
 
                 html += `
-                    <div class="admin-user-card ${isBanned ? 'is-banned' : ''}">
-                        <div class="admin-user-top">
+                    <div class="admin-user-row ${isBanned ? 'is-banned' : ''}">
+                        <div class="admin-user-left">
                             <img class="admin-user-avatar" src="${escapeHtml(photo)}" alt="User" />
                             <div class="admin-user-info">
                                 <div class="admin-user-name">
                                     <span>${escapeHtml(fullName)}</span>
                                     ${tickHtml}
-                                    ${statusBadge}
                                 </div>
                                 <div class="admin-user-email">${escapeHtml(email)}</div>
                             </div>
                         </div>
-                        <div class="admin-user-actions">
-                            ${verifyBtnHtml}
-                            ${banBtnHtml}
+                        <div class="admin-switches-group">
+                            <div class="switch-col">
+                                <span class="switch-label-txt" style="color:${isVerified ? '#1da1f2' : 'var(--text-light)'};">Verify</span>
+                                <label class="vip-toggle-switch tick-switch" title="Blue Tick ON/OFF">
+                                    <input type="checkbox" ${isVerified ? 'checked' : ''} onchange="toggleUserVerification('${uid}', this.checked)" />
+                                    <span class="vip-toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="switch-col">
+                                <span class="switch-label-txt" style="color:${isBanned ? '#ff4757' : 'var(--text-light)'};">Ban</span>
+                                <label class="vip-toggle-switch ban-switch" title="${isAdminAccount ? 'Admin Protected' : 'Ban / Unban Switch'}">
+                                    <input type="checkbox" ${isBanned ? 'checked' : ''} ${isAdminAccount ? 'disabled' : ''} onchange="toggleUserBan('${uid}', this.checked)" />
+                                    <span class="vip-toggle-slider"></span>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1434,7 +1503,8 @@
                 return;
             }
             db.ref('users/' + uid + '/isVerified').set(status).catch(function(err) {
-                alert('Error: ' + err.message);
+                alert('Error updating Blue Tick: ' + err.message);
+                renderAdminUsersList();
             });
         }
 
@@ -1444,19 +1514,16 @@
                 alert('Unauthorized action.');
                 return;
             }
-            var actionText = status ? 'ban' : 'unban';
-            if (!confirm('Are you sure you want to ' + actionText + ' this user?')) return;
-
             db.ref('users/' + uid + '/isBanned').set(status).catch(function(err) {
-                alert('Error: ' + err.message);
+                alert('Error updating Ban status: ' + err.message);
+                renderAdminUsersList();
             });
         }
 
         function openAdminDashboard() {
             document.getElementById('userMenuDropdown').style.display = 'none';
             document.getElementById('admin-modal').style.display = 'flex';
-            updateAdminUserCounts();
-            renderAdminUsersList();
+            initUsersRealtimeSync(true);
         }
 
         function switchAdminTab(tabName) {
@@ -1466,14 +1533,15 @@
             document.getElementById('adminTabUsers').style.display = 'none';
 
             if(tabName === 'tabPost') {
-                document.querySelector('.admin-tab-btn:nth-child(1)').classList.add('active');
+                document.getElementById('btnTabPost').classList.add('active');
                 document.getElementById('adminTabPost').style.display = 'block';
             } else if(tabName === 'tabSlider') {
-                document.querySelector('.admin-tab-btn:nth-child(2)').classList.add('active');
+                document.getElementById('btnTabSlider').classList.add('active');
                 document.getElementById('adminTabSlider').style.display = 'block';
             } else if(tabName === 'tabUsers') {
-                document.querySelector('.admin-tab-btn:nth-child(3)').classList.add('active');
+                document.getElementById('btnTabUsers').classList.add('active');
                 document.getElementById('adminTabUsers').style.display = 'block';
+                initUsersRealtimeSync(true);
                 renderAdminUsersList();
             }
         }
@@ -1949,7 +2017,6 @@
                     var displayName = c.userName || 'VIP Member';
                     if (displayName.indexOf('@') > -1) displayName = displayName.split('@')[0];
 
-                    // Check real-time verification status from users cache or comment flag
                     var liveUser = c.userId ? allUsersCache[c.userId] : null;
                     var isVerified = liveUser ? !!liveUser.isVerified : !!c.isVerified;
                     var tickBadge = isVerified ? BLUE_TICK_SVG : '';
@@ -2018,6 +2085,22 @@
                 currentUserListenerRef.on('value', function(snap) {
                     var data = snap.val();
 
+                    // Auto-register profile in DB if missing
+                    if (!data) {
+                        var defaultName = isAdmin ? 'Jannatul' : (user.email ? user.email.split('@')[0] : 'VIP');
+                        var defaultSurname = isAdmin ? 'Hossain' : '';
+                        db.ref('users/' + user.uid).set({
+                            firstName: defaultName,
+                            surname: defaultSurname,
+                            email: user.email || '',
+                            isVerified: isAdmin,
+                            isBanned: false,
+                            profilePhotoURL: 'https://via.placeholder.com/70?text=VIP',
+                            createdAt: firebase.database.ServerValue.TIMESTAMP
+                        });
+                        return;
+                    }
+
                     // Force logout if banned by Admin
                     if (data && data.isBanned && !isAdmin) {
                         auth.signOut().then(function() {
@@ -2040,6 +2123,9 @@
                         : (user.email ? user.email.split('@')[0] : 'VIP Member');
                     dropdownHeader.innerHTML = escapeHtml(fullName) + (isVerified ? BLUE_TICK_SVG : '');
                 });
+
+                // Start syncing all users list once authenticated
+                initUsersRealtimeSync(true);
 
                 document.querySelectorAll('.vip-card').forEach(function(card) {
                     var cId = card.getAttribute('data-id');
@@ -2091,11 +2177,10 @@
                         });
                     }
 
-                    // Ensure user record exists in database for older accounts
                     if (!uData) {
                         db.ref('users/' + cred.user.uid).set({
-                            firstName: email.split('@')[0],
-                            surname: '',
+                            firstName: isAdmin ? 'Jannatul' : email.split('@')[0],
+                            surname: isAdmin ? 'Hossain' : '',
                             email: email,
                             isVerified: isAdmin,
                             isBanned: false,
@@ -2245,7 +2330,7 @@
             initSlider();
             setupCards();
             renderCustomSocialLinks();
-            initUsersRealtimeSync();
+            initUsersRealtimeSync(false);
         };
     </script>
 </body>
