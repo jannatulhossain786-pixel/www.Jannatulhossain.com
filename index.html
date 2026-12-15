@@ -908,7 +908,7 @@
             gap: 8px;
         }
 
-        /* User Row with Side Toggle Switches */
+        /* User Row with Side Toggle Switches & Delete Button */
         .admin-user-row {
             background: var(--input-bg);
             border: 1px solid var(--border-subtle);
@@ -926,13 +926,13 @@
         .admin-user-left {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
             flex: 1;
             min-width: 0;
         }
         .admin-user-avatar {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             object-fit: cover;
             border: 1.5px solid var(--gold-primary);
@@ -944,7 +944,7 @@
             text-align: left;
         }
         .admin-user-name {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--text-main);
             display: flex;
@@ -955,7 +955,7 @@
             text-overflow: ellipsis;
         }
         .admin-user-email {
-            font-size: 10.5px;
+            font-size: 10px;
             color: var(--text-light);
             white-space: nowrap;
             overflow: hidden;
@@ -963,21 +963,21 @@
             margin-top: 2px;
         }
 
-        /* Side-by-Side Toggle Switches */
+        /* Side-by-Side Toggle Switches + Delete Icon */
         .admin-switches-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
         }
         .switch-col {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
         }
         .switch-label-txt {
-            font-size: 9px;
+            font-size: 8.5px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.3px;
@@ -986,8 +986,8 @@
         .vip-toggle-switch {
             position: relative;
             display: inline-block;
-            width: 40px;
-            height: 22px;
+            width: 36px;
+            height: 20px;
             cursor: pointer;
         }
         .vip-toggle-switch input {
@@ -1000,7 +1000,7 @@
             inset: 0;
             background-color: #2b3040;
             border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 22px;
+            border-radius: 20px;
             transition: 0.28s ease;
         }
         body.light-mode .vip-toggle-slider {
@@ -1009,8 +1009,8 @@
         .vip-toggle-slider:before {
             position: absolute;
             content: "";
-            height: 16px;
-            width: 16px;
+            height: 14px;
+            width: 14px;
             left: 2px;
             bottom: 2px;
             background-color: #ffffff;
@@ -1029,10 +1029,32 @@
             box-shadow: 0 0 8px rgba(255, 71, 87, 0.5);
         }
         .vip-toggle-switch input:checked + .vip-toggle-slider:before {
-            transform: translateX(18px);
+            transform: translateX(16px);
         }
         .vip-toggle-switch input:disabled + .vip-toggle-slider {
             opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .btn-user-del-icon {
+            background: rgba(255, 71, 87, 0.15);
+            border: 1px solid rgba(255, 71, 87, 0.4);
+            color: #ff4757;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .btn-user-del-icon:hover {
+            background: #ff4757;
+            color: #ffffff;
+        }
+        .btn-user-del-icon:disabled {
+            opacity: 0.3;
             cursor: not-allowed;
         }
 
@@ -1558,6 +1580,7 @@
         var usersSyncError = null;
         var currentUserListenerRef = null;
         var usersListListenerAttached = false;
+        var isExplicitLoginOrRegister = false;
 
         var BLUE_TICK_SVG = '<span class="blue-tick-icon" title="Verified Account"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>';
         var OWNER_BADGE_HTML = '<span class="owner-crown-badge" title="Site Owner">OWNER</span>';
@@ -1850,6 +1873,10 @@
                                     <span class="vip-toggle-slider"></span>
                                 </label>
                             </div>
+                            <div class="switch-col">
+                                <span class="switch-label-txt">Del</span>
+                                <button class="btn-user-del-icon" ${isAdminAccount ? 'disabled title="Owner Protected"' : 'title="Delete User Record"'} onclick="deleteUserRecord('${uid}', '${escapeHtml(email)}')">&#128465;</button>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1883,6 +1910,19 @@
             db.ref('users/' + uid + '/isBanned').set(status).catch(function(err) {
                 alert('Error updating Ban status: ' + err.message);
                 renderAdminUsersList();
+            });
+        }
+
+        function deleteUserRecord(uid, email) {
+            var currentUser = auth.currentUser;
+            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+                alert('Unauthorized action.');
+                return;
+            }
+            if (!confirm('Delete user record (' + email + ') from Realtime Database?')) return;
+
+            db.ref('users/' + uid).remove().catch(function(err) {
+                alert('Error deleting user: ' + err.message);
             });
         }
 
@@ -2543,7 +2583,6 @@
             previewBox.innerHTML = '<b>' + escapeHtml(displayName) + '</b><span>' + escapeHtml(commentData.text) + '</span>';
             listBox.innerHTML = '';
 
-            // 1. Edit Option (Only for the comment author)
             if (isMyComment) {
                 var editBtn = document.createElement('button');
                 editBtn.className = 'cm-sheet-btn';
@@ -2555,7 +2594,6 @@
                 listBox.appendChild(editBtn);
             }
 
-            // 2. Copy Option (For everyone)
             var copyBtn = document.createElement('button');
             copyBtn.className = 'cm-sheet-btn';
             copyBtn.innerHTML = '<span>&#128203;</span><span>Copy Comment</span>';
@@ -2565,7 +2603,6 @@
             };
             listBox.appendChild(copyBtn);
 
-            // 3. Delete Option (For comment author OR Site Owner)
             if (isMyComment || isOwnerAccount) {
                 var delBtn = document.createElement('button');
                 delBtn.className = 'cm-sheet-btn danger';
@@ -2577,7 +2614,6 @@
                 listBox.appendChild(delBtn);
             }
 
-            // 4. Cancel Option
             var cancelBtn = document.createElement('button');
             cancelBtn.className = 'cm-sheet-btn';
             cancelBtn.style.justifyContent = 'center';
@@ -2607,7 +2643,6 @@
             var holdTimer = null;
             var indicator = element.querySelector('.cm-swipe-indicator');
 
-            // Touch: Long-Press (Hold) -> Edit/Delete/Copy Menu | Slide Right -> Reply
             element.addEventListener('touchstart', function(e) {
                 if (e.touches.length !== 1) return;
                 if (e.target.closest('.cm-action-btn')) return;
@@ -2669,7 +2704,6 @@
                 if (indicator) indicator.style.opacity = '0';
             });
 
-            // Desktop Right-Click or Long Mouse Press Support
             element.addEventListener('contextmenu', function(e) {
                 e.preventDefault();
                 openCommentHoldMenu(commentId, commentData, displayName);
@@ -2833,7 +2867,6 @@
 
             var isOwnerAccount = (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
 
-            // Check if editing an existing comment
             if (activeEditCommentTarget && activeEditCommentTarget.commentId) {
                 var editRef = db.ref('vip_posts/' + activeCommentPostId + '/comments/' + activeEditCommentTarget.commentId);
                 editRef.update({
@@ -2882,7 +2915,19 @@
             });
         }
 
-        // ================= AUTH ENGINE (WITH BAN CHECK, BLUE TICK & OWNER BADGE) =================
+        // ================= AUTH ENGINE (STRICT SYNC: NO AUTO-RECREATE ON DELETED ID) =================
+        function setLoggedOutUI() {
+            var btn = document.getElementById('authTriggerBtn');
+            var avatarWrap = document.getElementById('avatarWrapper');
+            var headerBadge = document.getElementById('headerVerifiedBadge');
+            var adminOption = document.getElementById('adminDashboardLink');
+            if (btn) btn.style.display = 'inline-block';
+            if (avatarWrap) avatarWrap.style.display = 'none';
+            if (headerBadge) headerBadge.style.display = 'none';
+            if (adminOption) adminOption.style.display = 'none';
+            document.querySelectorAll('.like-btn').forEach(function(b) { b.classList.remove('active-like'); });
+        }
+
         auth.onAuthStateChanged(function(user) {
             var btn = document.getElementById('authTriggerBtn');
             var avatarWrap = document.getElementById('avatarWrapper');
@@ -2897,68 +2942,68 @@
             }
 
             if(user) {
-                var isAdmin = (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+                // Force reload token to check if user was deleted in Firebase Authentication
+                user.reload().then(function() {
+                    var isAdmin = (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
 
-                currentUserListenerRef = db.ref('users/' + user.uid);
-                currentUserListenerRef.on('value', function(snap) {
-                    var data = snap.val();
+                    currentUserListenerRef = db.ref('users/' + user.uid);
+                    currentUserListenerRef.on('value', function(snap) {
+                        var data = snap.val();
 
-                    if (!data) {
-                        var defaultName = isAdmin ? 'Jannatul' : (user.email ? user.email.split('@')[0] : 'VIP');
-                        var defaultSurname = isAdmin ? 'Hossain' : '';
-                        db.ref('users/' + user.uid).set({
-                            firstName: defaultName,
-                            surname: defaultSurname,
-                            email: user.email || '',
-                            isVerified: isAdmin,
-                            isBanned: false,
-                            profilePhotoURL: 'https://via.placeholder.com/70?text=VIP',
-                            createdAt: firebase.database.ServerValue.TIMESTAMP
-                        });
-                        return;
+                        // If user record is missing in Realtime Database and not in the middle of Login/Register, sign out cleanly
+                        if (!data) {
+                            if (!isExplicitLoginOrRegister) {
+                                auth.signOut().then(function() {
+                                    setLoggedOutUI();
+                                });
+                            }
+                            return;
+                        }
+
+                        if (data && data.isBanned && !isAdmin) {
+                            auth.signOut().then(function() {
+                                setLoggedOutUI();
+                                alert('Your account has been banned by the Admin.');
+                            });
+                            return;
+                        }
+
+                        btn.style.display = 'none';
+                        avatarWrap.style.display = 'block';
+                        adminOption.style.display = isAdmin ? 'block' : 'none';
+
+                        avatar.src = (data && data.profilePhotoURL) ? data.profilePhotoURL : 'https://via.placeholder.com/34?text=U';
+
+                        var isVerified = (data && data.isVerified) ? true : false;
+                        headerBadge.style.display = isVerified ? 'flex' : 'none';
+
+                        var fullName = (data && data.firstName)
+                            ? (data.firstName + (data.surname ? ' ' + data.surname : ''))
+                            : (user.email ? user.email.split('@')[0] : 'VIP Member');
+                        dropdownHeader.innerHTML = '<span>' + escapeHtml(fullName) + '</span>' + (isVerified ? BLUE_TICK_SVG : '') + (isAdmin ? OWNER_BADGE_HTML : '');
+                    });
+
+                    if (isAdmin) {
+                        initUsersRealtimeSync(true);
                     }
 
-                    if (data && data.isBanned && !isAdmin) {
-                        auth.signOut().then(function() {
-                            alert('Your account has been banned by the Admin.');
-                        });
-                        return;
-                    }
-
-                    btn.style.display = 'none';
-                    avatarWrap.style.display = 'block';
-                    adminOption.style.display = isAdmin ? 'block' : 'none';
-
-                    avatar.src = (data && data.profilePhotoURL) ? data.profilePhotoURL : 'https://via.placeholder.com/34?text=U';
-
-                    var isVerified = (data && data.isVerified) ? true : false;
-                    headerBadge.style.display = isVerified ? 'flex' : 'none';
-
-                    var fullName = (data && data.firstName)
-                        ? (data.firstName + (data.surname ? ' ' + data.surname : ''))
-                        : (user.email ? user.email.split('@')[0] : 'VIP Member');
-                    dropdownHeader.innerHTML = '<span>' + escapeHtml(fullName) + '</span>' + (isVerified ? BLUE_TICK_SVG : '') + (isAdmin ? OWNER_BADGE_HTML : '');
-                });
-
-                if (isAdmin) {
-                    initUsersRealtimeSync(true);
-                }
-
-                document.querySelectorAll('.vip-card').forEach(function(card) {
-                    var cId = card.getAttribute('data-id');
-                    if (cId) {
-                        db.ref('vip_posts/' + cId + '/userLikes/' + user.uid).once('value', function(snap) {
-                            var likeBtn = card.querySelector('.like-btn');
-                            if (snap.exists() && likeBtn) likeBtn.classList.add('active-like');
-                        });
-                    }
+                    document.querySelectorAll('.vip-card').forEach(function(card) {
+                        var cId = card.getAttribute('data-id');
+                        if (cId) {
+                            db.ref('vip_posts/' + cId + '/userLikes/' + user.uid).once('value', function(snap) {
+                                var likeBtn = card.querySelector('.like-btn');
+                                if (snap.exists() && likeBtn) likeBtn.classList.add('active-like');
+                            });
+                        }
+                    });
+                }).catch(function() {
+                    // User account was deleted in Firebase Authentication
+                    auth.signOut().then(function() {
+                        setLoggedOutUI();
+                    });
                 });
             } else {
-                btn.style.display = 'inline-block';
-                avatarWrap.style.display = 'none';
-                headerBadge.style.display = 'none';
-                adminOption.style.display = 'none';
-                document.querySelectorAll('.like-btn').forEach(function(b) { b.classList.remove('active-like'); });
+                setLoggedOutUI();
             }
         });
 
@@ -2981,6 +3026,7 @@
             if(!email || !pass) { alert('Please enter both Email and Password'); return; }
             var btn = document.getElementById('loginSubmitBtn');
             btn.innerText = 'Logging in...'; btn.disabled = true;
+            isExplicitLoginOrRegister = true;
 
             auth.signInWithEmailAndPassword(email, pass).then(function(cred) {
                 return db.ref('users/' + cred.user.uid).once('value').then(function(snap) {
@@ -2988,6 +3034,7 @@
                     var isAdmin = (email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
 
                     if (uData && uData.isBanned && !isAdmin) {
+                        isExplicitLoginOrRegister = false;
                         return auth.signOut().then(function() {
                             btn.innerText = 'LOG IN'; btn.disabled = false;
                             alert('Your account has been banned by the Admin.');
@@ -2995,7 +3042,7 @@
                     }
 
                     if (!uData) {
-                        db.ref('users/' + cred.user.uid).set({
+                        return db.ref('users/' + cred.user.uid).set({
                             firstName: isAdmin ? 'Jannatul' : email.split('@')[0],
                             surname: isAdmin ? 'Hossain' : '',
                             email: email,
@@ -3003,14 +3050,21 @@
                             isBanned: false,
                             profilePhotoURL: 'https://via.placeholder.com/70?text=VIP',
                             createdAt: firebase.database.ServerValue.TIMESTAMP
+                        }).then(function() {
+                            isExplicitLoginOrRegister = false;
+                            btn.innerText = 'LOG IN'; btn.disabled = false;
+                            closeModalDirect('auth-modal');
+                            alert('Welcome back VIP Member!');
                         });
                     }
 
+                    isExplicitLoginOrRegister = false;
                     btn.innerText = 'LOG IN'; btn.disabled = false;
                     closeModalDirect('auth-modal');
                     alert('Welcome back VIP Member!');
                 });
             }).catch(function(err) {
+                isExplicitLoginOrRegister = false;
                 btn.innerText = 'LOG IN'; btn.disabled = false;
                 alert(err.message);
             });
@@ -3030,6 +3084,9 @@
             if(!email || !pass || !fname) { alert('Please fill in required fields'); return; }
             var btn = document.getElementById('signupSubmitBtn');
             btn.innerText = 'Creating Account...'; btn.disabled = true;
+            isExplicitLoginOrRegister = true;
+
+            var isAdmin = (email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
 
             auth.createUserWithEmailAndPassword(email, pass).then(function(cred) {
                 var uid = cred.user.uid;
@@ -3041,7 +3098,7 @@
                         return db.ref('users/' + uid).set({
                             firstName: fname, surname: sname, email: email,
                             dob: day + ' ' + month + ' ' + year, gender: gender,
-                            isVerified: false, isBanned: false,
+                            isVerified: isAdmin, isBanned: false,
                             profilePhotoURL: url, createdAt: firebase.database.ServerValue.TIMESTAMP
                         });
                     });
@@ -3049,15 +3106,17 @@
                     return db.ref('users/' + uid).set({
                         firstName: fname, surname: sname, email: email,
                         dob: day + ' ' + month + ' ' + year, gender: gender,
-                        isVerified: false, isBanned: false,
+                        isVerified: isAdmin, isBanned: false,
                         profilePhotoURL: 'https://via.placeholder.com/70?text=VIP', createdAt: firebase.database.ServerValue.TIMESTAMP
                     });
                 }
             }).then(function() {
+                isExplicitLoginOrRegister = false;
                 btn.innerText = 'CREATE VIP ACCOUNT'; btn.disabled = false;
                 closeModalDirect('auth-modal');
                 alert('VIP Account Created Successfully!');
             }).catch(function(err) {
+                isExplicitLoginOrRegister = false;
                 btn.innerText = 'CREATE VIP ACCOUNT'; btn.disabled = false;
                 alert(err.message);
             });
@@ -3097,6 +3156,7 @@
         function handleLogout() {
             auth.signOut().then(function() {
                 document.getElementById('userMenuDropdown').style.display = 'none';
+                setLoggedOutUI();
                 alert("Logged out successfully");
             });
         }
