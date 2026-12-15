@@ -533,26 +533,91 @@
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;
             margin-bottom: 14px;
+            gap: 8px;
         }
         .modal-title { font-family: 'Cinzel', serif; font-size: 15px; color: var(--gold-light); }
+        .modal-head-right { display: flex; align-items: center; gap: 8px; }
         .modal-close { font-size: 24px; cursor: pointer; color: var(--text-light); line-height: 1; padding: 0 4px; }
 
-        /* Social Link Styling */
+        .btn-owner-edit-pill {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: 0.2s;
+        }
+        .btn-owner-edit-pill:hover {
+            background: var(--gold-gradient);
+            color: #0a0b0e;
+        }
+
+        /* Social Link Row with Owner Edit/Delete Controls */
+        .social-row-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
         .social-link-item {
+            flex: 1;
+            min-width: 0;
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px 16px;
-            margin-bottom: 10px;
+            padding: 12px 14px;
             border-radius: 10px;
             background: var(--input-bg);
             border: 1px solid var(--border-subtle);
             color: var(--text-main);
             font-weight: 600;
             font-size: 13px;
+            transition: border-color 0.2s, color 0.2s;
         }
         .social-link-item:hover { border-color: var(--gold-primary); color: var(--gold-light); }
-        .social-link-item svg, .social-link-item img { width: 22px; height: 22px; fill: currentColor; object-fit: contain; }
+        .social-link-item svg, .social-link-item img { width: 22px; height: 22px; fill: currentColor; object-fit: contain; flex-shrink: 0; }
+        .social-link-label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .social-owner-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .btn-social-ctrl {
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            color: var(--gold-light);
+            width: 34px;
+            height: 38px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .btn-social-ctrl:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold-primary);
+        }
+        .btn-social-ctrl.del {
+            color: #ff4757;
+            border-color: rgba(255, 71, 87, 0.35);
+        }
+        .btn-social-ctrl.del:hover {
+            background: #ff4757;
+            color: #ffffff;
+        }
 
         .add-link-btn {
             display: flex;
@@ -1379,56 +1444,77 @@
         </div>
     </div>
 
-    <!-- Contact Modal -->
+    <!-- Contact Modal (Editable Social Media Links) -->
     <div class="vip-modal-overlay" id="contact-modal" onclick='closeModal(event, "contact-modal")'>
         <div class="vip-modal-box" onclick="event.stopPropagation()">
             <div class="modal-head">
                 <span class="modal-title">Official Social Connect</span>
                 <span class="modal-close" onclick='closeModalDirect("contact-modal")'>&#215;</span>
             </div>
-            <div id="socialLinksContainer">
-                <a class="social-link-item" href="https://t.me/Jannatul0786" target="_blank">
-                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
-                    Telegram Channel
-                </a>
-                <a class="social-link-item" href="https://instagram.com/sk.jannatul.rock?igsh=NmYydWU0bjZycXQ=" target="_blank">
-                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    Instagram Profile
-                </a>
-                <a class="social-link-item" href="https://youtube.com/@bgmilover4254" target="_blank">
-                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                    YouTube Channel
-                </a>
-                <a class="social-link-item" href="https://www.facebook.com/share/1EuEJ5eSoj/" target="_blank">
-                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    Facebook Page
-                </a>
-            </div>
 
-            <button class="add-link-btn" onclick="toggleAddLinkForm()">+ Add Platform Link</button>
+            <div id="socialLinksContainer"></div>
+
+            <button class="add-link-btn" id="toggleAddSocialBtn" onclick="openSocialFormForAdd()">+ Add Platform Link</button>
 
             <div id="addLinkFormBox" style="display:none; margin-top:14px; border-top:1px solid var(--border-subtle); padding-top:12px;">
-                <div class="auth-form-group"><label>Platform Name</label><input id="customLinkName" placeholder="Name" type="text" /></div>
+                <div style="font-size:11.5px; font-weight:800; color:var(--gold-light); margin-bottom:8px; text-align:left;" id="socialFormHeading">Add Platform Link</div>
+                <div class="auth-form-group"><label>Platform Name</label><input id="customLinkName" placeholder="e.g. Telegram Channel" type="text" /></div>
                 <div class="auth-form-group"><label>Platform Logo URL (Optional)</label><input id="customLinkLogo" placeholder="https://..." type="url" /></div>
                 <div class="auth-form-group"><label>Profile URL</label><input id="customLinkUrl" placeholder="https://..." type="url" /></div>
-                <button class="btn-gold-action" onclick="saveCustomSocialLink()">SAVE LINK</button>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-gold-action" id="saveSocialLinkBtn" onclick="saveSocialPlatformLink()" style="flex:1;">SAVE LINK</button>
+                    <button onclick="closeSocialForm()" style="padding:0 14px; background:var(--input-bg); border:1px solid var(--border-subtle); color:var(--text-light); border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">CANCEL</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- About Modal -->
+    <!-- About Modal (Editable Official VIP Info) -->
     <div class="vip-modal-overlay" id="about-modal" onclick='closeModal(event, "about-modal")'>
         <div class="vip-modal-box" onclick="event.stopPropagation()">
             <div class="modal-head">
                 <span class="modal-title">Official VIP Info</span>
-                <span class="modal-close" onclick='closeModalDirect("about-modal")'>&#215;</span>
+                <div class="modal-head-right">
+                    <button class="btn-owner-edit-pill" id="editAboutTriggerBtn" onclick="toggleAboutEditMode(true)" style="display:none;">&#9998; Edit Info</button>
+                    <span class="modal-close" onclick='closeModalDirect("about-modal")'>&#215;</span>
+                </div>
             </div>
-            <div style="font-size:13px; line-height:2; color:var(--text-light); text-align:left;">
-                <p><b style="color:var(--gold-primary);">Owner Name:</b> Jannatul Hossain</p>
-                <p><b style="color:var(--gold-primary);">Address:</b> Bhabanipur</p>
-                <p><b style="color:var(--gold-primary);">Postal Code:</b> 732140</p>
-                <p><b style="color:var(--gold-primary);">Mobile:</b> +91 8447492559 / +91 7864895515</p>
-                <p><b style="color:var(--gold-primary);">Email:</b> jannatulhossain786@gmail.com</p>
+
+            <!-- View Mode -->
+            <div id="aboutInfoViewMode" style="font-size:13px; line-height:2.1; color:var(--text-light); text-align:left;">
+                <p><b style="color:var(--gold-primary);">Owner Name:</b> <span id="dispAboutName">Jannatul Hossain</span></p>
+                <p><b style="color:var(--gold-primary);">Address:</b> <span id="dispAboutAddress">Bhabanipur</span></p>
+                <p><b style="color:var(--gold-primary);">Postal Code:</b> <span id="dispAboutPostal">732140</span></p>
+                <p><b style="color:var(--gold-primary);">Mobile:</b> <span id="dispAboutMobile">+91 8447492559 / +91 7864895515</span></p>
+                <p><b style="color:var(--gold-primary);">Email:</b> <span id="dispAboutEmail">jannatulhossain786@gmail.com</span></p>
+            </div>
+
+            <!-- Owner Edit Mode -->
+            <div id="aboutInfoEditMode" style="display:none;">
+                <div class="auth-form-group">
+                    <label>Owner Name</label>
+                    <input id="inpAboutName" type="text" placeholder="Owner Name" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Address</label>
+                    <input id="inpAboutAddress" type="text" placeholder="Address" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Postal Code</label>
+                    <input id="inpAboutPostal" type="text" placeholder="Postal Code" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Mobile</label>
+                    <input id="inpAboutMobile" type="text" placeholder="Mobile Numbers" />
+                </div>
+                <div class="auth-form-group">
+                    <label>Email</label>
+                    <input id="inpAboutEmail" type="email" placeholder="Email Address" />
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                    <button class="btn-gold-action" id="saveAboutInfoBtn" onclick="saveAboutInfoChanges()" style="flex:1;">SAVE VIP INFO</button>
+                    <button onclick="toggleAboutEditMode(false)" style="padding:0 16px; background:var(--input-bg); border:1px solid var(--border-subtle); color:var(--text-light); border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">CANCEL</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1582,8 +1668,32 @@
         var usersListListenerAttached = false;
         var isExplicitLoginOrRegister = false;
 
+        // Default About Info & Social Links Data
+        var DEFAULT_ABOUT_INFO = {
+            name: "Jannatul Hossain",
+            address: "Bhabanipur",
+            postal: "732140",
+            mobile: "+91 8447492559 / +91 7864895515",
+            email: "jannatulhossain786@gmail.com"
+        };
+        var currentAboutData = Object.assign({}, DEFAULT_ABOUT_INFO);
+
+        var DEFAULT_SOCIAL_LINKS = [
+            { id: "def_tg", name: "Telegram Channel", url: "https://t.me/Jannatul0786", logo: "", iconType: "telegram" },
+            { id: "def_ig", name: "Instagram Profile", url: "https://instagram.com/sk.jannatul.rock?igsh=NmYydWU0bjZycXQ=", logo: "", iconType: "instagram" },
+            { id: "def_yt", name: "YouTube Channel", url: "https://youtube.com/@bgmilover4254", logo: "", iconType: "youtube" },
+            { id: "def_fb", name: "Facebook Page", url: "https://www.facebook.com/share/1EuEJ5eSoj/", logo: "", iconType: "facebook" }
+        ];
+        var currentSocialLinksList = DEFAULT_SOCIAL_LINKS.slice();
+        var editingSocialIndex = -1;
+
         var BLUE_TICK_SVG = '<span class="blue-tick-icon" title="Verified Account"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>';
         var OWNER_BADGE_HTML = '<span class="owner-crown-badge" title="Site Owner">OWNER</span>';
+
+        function isCurrentUserOwner() {
+            var u = auth.currentUser;
+            return !!(u && u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        }
 
         function getCleanId(id) {
             return String(id).replace(/[^a-zA-Z0-9]/g, '');
@@ -1623,6 +1733,277 @@
         for(let i=currentYear; i>=1950; i--) {
             let opt = document.createElement('option'); opt.value = i; opt.innerText = i;
             yearSelect.appendChild(opt);
+        }
+
+        // ================= EDITABLE ABOUT INFO & SOCIAL LINKS =================
+        function initSiteSettingsSync() {
+            // Load cached first for instant display
+            try {
+                var cachedAbout = JSON.parse(localStorage.getItem('vip_cached_about'));
+                if (cachedAbout) {
+                    currentAboutData = Object.assign({}, DEFAULT_ABOUT_INFO, cachedAbout);
+                    renderAboutInfoView();
+                }
+            } catch (e) {}
+
+            try {
+                var cachedSocials = JSON.parse(localStorage.getItem('vip_cached_socials'));
+                if (Array.isArray(cachedSocials) && cachedSocials.length > 0) {
+                    currentSocialLinksList = cachedSocials;
+                }
+            } catch (e) {}
+            renderSocialLinksList();
+
+            // Sync About Info from Firebase
+            db.ref('vip_site_settings/about_info').on('value', function(snap) {
+                var val = snap.val();
+                if (val) {
+                    currentAboutData = Object.assign({}, DEFAULT_ABOUT_INFO, val);
+                    localStorage.setItem('vip_cached_about', JSON.stringify(currentAboutData));
+                } else {
+                    currentAboutData = Object.assign({}, DEFAULT_ABOUT_INFO);
+                }
+                renderAboutInfoView();
+            });
+
+            // Sync Social Links from Firebase
+            db.ref('vip_site_settings/social_links').on('value', function(snap) {
+                var val = snap.val();
+                if (Array.isArray(val) && val.length > 0) {
+                    currentSocialLinksList = val;
+                    localStorage.setItem('vip_cached_socials', JSON.stringify(currentSocialLinksList));
+                } else if (val && typeof val === 'object') {
+                    currentSocialLinksList = Object.keys(val).map(function(k) { return val[k]; });
+                    localStorage.setItem('vip_cached_socials', JSON.stringify(currentSocialLinksList));
+                } else {
+                    currentSocialLinksList = DEFAULT_SOCIAL_LINKS.slice();
+                }
+                renderSocialLinksList();
+            });
+        }
+
+        function renderAboutInfoView() {
+            var n = document.getElementById('dispAboutName');
+            var a = document.getElementById('dispAboutAddress');
+            var p = document.getElementById('dispAboutPostal');
+            var m = document.getElementById('dispAboutMobile');
+            var e = document.getElementById('dispAboutEmail');
+
+            if (n) n.innerText = currentAboutData.name || '';
+            if (a) a.innerText = currentAboutData.address || '';
+            if (p) p.innerText = currentAboutData.postal || '';
+            if (m) m.innerText = currentAboutData.mobile || '';
+            if (e) e.innerText = currentAboutData.email || '';
+        }
+
+        function toggleAboutEditMode(isEdit) {
+            var viewBox = document.getElementById('aboutInfoViewMode');
+            var editBox = document.getElementById('aboutInfoEditMode');
+            var editBtn = document.getElementById('editAboutTriggerBtn');
+
+            if (isEdit) {
+                if (!isCurrentUserOwner()) return;
+                document.getElementById('inpAboutName').value = currentAboutData.name || '';
+                document.getElementById('inpAboutAddress').value = currentAboutData.address || '';
+                document.getElementById('inpAboutPostal').value = currentAboutData.postal || '';
+                document.getElementById('inpAboutMobile').value = currentAboutData.mobile || '';
+                document.getElementById('inpAboutEmail').value = currentAboutData.email || '';
+
+                viewBox.style.display = 'none';
+                editBox.style.display = 'block';
+                if (editBtn) editBtn.style.display = 'none';
+            } else {
+                viewBox.style.display = 'block';
+                editBox.style.display = 'none';
+                if (editBtn) editBtn.style.display = isCurrentUserOwner() ? 'inline-block' : 'none';
+            }
+        }
+
+        function saveAboutInfoChanges() {
+            if (!isCurrentUserOwner()) {
+                alert('Only the Site Owner can edit VIP Info.');
+                return;
+            }
+            var btn = document.getElementById('saveAboutInfoBtn');
+            var updatedData = {
+                name: document.getElementById('inpAboutName').value.trim(),
+                address: document.getElementById('inpAboutAddress').value.trim(),
+                postal: document.getElementById('inpAboutPostal').value.trim(),
+                mobile: document.getElementById('inpAboutMobile').value.trim(),
+                email: document.getElementById('inpAboutEmail').value.trim()
+            };
+
+            if (!updatedData.name) {
+                alert('Owner Name cannot be empty.');
+                return;
+            }
+
+            if (btn) { btn.innerText = 'SAVING...'; btn.disabled = true; }
+            db.ref('vip_site_settings/about_info').set(updatedData).then(function() {
+                if (btn) { btn.innerText = 'SAVE VIP INFO'; btn.disabled = false; }
+                currentAboutData = updatedData;
+                localStorage.setItem('vip_cached_about', JSON.stringify(updatedData));
+                renderAboutInfoView();
+                toggleAboutEditMode(false);
+                alert('VIP Info updated successfully!');
+            }).catch(function(err) {
+                if (btn) { btn.innerText = 'SAVE VIP INFO'; btn.disabled = false; }
+                alert('Error saving VIP Info: ' + err.message);
+            });
+        }
+
+        function getSocialPlatformIconHtml(item) {
+            if (item.logo) {
+                return `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.name)}" />`;
+            }
+            var lowerName = (item.name || '').toLowerCase();
+            var type = item.iconType || '';
+            if (type === 'telegram' || lowerName.indexOf('telegram') > -1) {
+                return '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>';
+            }
+            if (type === 'instagram' || lowerName.indexOf('instagram') > -1) {
+                return '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>';
+            }
+            if (type === 'youtube' || lowerName.indexOf('youtube') > -1) {
+                return '<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
+            }
+            if (type === 'facebook' || lowerName.indexOf('facebook') > -1) {
+                return '<svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>';
+            }
+            return '<span>🔗</span>';
+        }
+
+        function renderSocialLinksList() {
+            var container = document.getElementById('socialLinksContainer');
+            if (!container) return;
+
+            var isOwner = isCurrentUserOwner();
+            var html = '';
+
+            currentSocialLinksList.forEach(function(item, idx) {
+                var iconHtml = getSocialPlatformIconHtml(item);
+                var controlsHtml = isOwner ? `
+                    <div class="social-owner-actions">
+                        <button class="btn-social-ctrl" title="Edit Link" onclick="openSocialFormForEdit(${idx})">&#9998;</button>
+                        <button class="btn-social-ctrl del" title="Delete Link" onclick="deleteSocialPlatformLink(${idx})">&#128465;</button>
+                    </div>
+                ` : '';
+
+                html += `
+                    <div class="social-row-wrap">
+                        <a class="social-link-item" href="${escapeHtml(item.url)}" target="_blank">
+                            ${iconHtml}
+                            <span class="social-link-label">${escapeHtml(item.name)}</span>
+                        </a>
+                        ${controlsHtml}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            var addBtn = document.getElementById('toggleAddSocialBtn');
+            if (addBtn) {
+                addBtn.style.display = isOwner ? 'flex' : 'none';
+            }
+        }
+
+        function openSocialFormForAdd() {
+            if (!isCurrentUserOwner()) return;
+            editingSocialIndex = -1;
+            document.getElementById('socialFormHeading').innerText = 'Add Platform Link';
+            document.getElementById('saveSocialLinkBtn').innerText = 'SAVE LINK';
+            document.getElementById('customLinkName').value = '';
+            document.getElementById('customLinkLogo').value = '';
+            document.getElementById('customLinkUrl').value = '';
+            document.getElementById('addLinkFormBox').style.display = 'block';
+        }
+
+        function openSocialFormForEdit(index) {
+            if (!isCurrentUserOwner()) return;
+            var item = currentSocialLinksList[index];
+            if (!item) return;
+
+            editingSocialIndex = index;
+            document.getElementById('socialFormHeading').innerText = 'Edit Platform Link';
+            document.getElementById('saveSocialLinkBtn').innerText = 'UPDATE LINK';
+            document.getElementById('customLinkName').value = item.name || '';
+            document.getElementById('customLinkLogo').value = item.logo || '';
+            document.getElementById('customLinkUrl').value = item.url || '';
+            document.getElementById('addLinkFormBox').style.display = 'block';
+        }
+
+        function closeSocialForm() {
+            editingSocialIndex = -1;
+            document.getElementById('addLinkFormBox').style.display = 'none';
+            document.getElementById('customLinkName').value = '';
+            document.getElementById('customLinkLogo').value = '';
+            document.getElementById('customLinkUrl').value = '';
+        }
+
+        function saveSocialPlatformLink() {
+            if (!isCurrentUserOwner()) {
+                alert('Only the Site Owner can modify social links.');
+                return;
+            }
+            var name = document.getElementById('customLinkName').value.trim();
+            var logo = document.getElementById('customLinkLogo').value.trim();
+            var url = document.getElementById('customLinkUrl').value.trim();
+
+            if (!name || !url) {
+                alert('Please enter both Platform Name and Profile URL.');
+                return;
+            }
+
+            var updatedList = currentSocialLinksList.slice();
+            if (editingSocialIndex > -1 && updatedList[editingSocialIndex]) {
+                updatedList[editingSocialIndex] = Object.assign({}, updatedList[editingSocialIndex], {
+                    name: name,
+                    logo: logo,
+                    url: url
+                });
+            } else {
+                updatedList.push({
+                    id: 'soc_' + Date.now(),
+                    name: name,
+                    logo: logo,
+                    url: url,
+                    iconType: ''
+                });
+            }
+
+            var btn = document.getElementById('saveSocialLinkBtn');
+            if (btn) { btn.innerText = 'SAVING...'; btn.disabled = true; }
+
+            db.ref('vip_site_settings/social_links').set(updatedList).then(function() {
+                if (btn) { btn.innerText = 'SAVE LINK'; btn.disabled = false; }
+                currentSocialLinksList = updatedList;
+                localStorage.setItem('vip_cached_socials', JSON.stringify(updatedList));
+                renderSocialLinksList();
+                closeSocialForm();
+            }).catch(function(err) {
+                if (btn) { btn.innerText = 'SAVE LINK'; btn.disabled = false; }
+                alert('Error saving social link: ' + err.message);
+            });
+        }
+
+        function deleteSocialPlatformLink(index) {
+            if (!isCurrentUserOwner()) return;
+            var item = currentSocialLinksList[index];
+            if (!item) return;
+            if (!confirm('Remove "' + item.name + '" from Official Social Connect?')) return;
+
+            var updatedList = currentSocialLinksList.slice();
+            updatedList.splice(index, 1);
+
+            db.ref('vip_site_settings/social_links').set(updatedList).then(function() {
+                currentSocialLinksList = updatedList;
+                localStorage.setItem('vip_cached_socials', JSON.stringify(updatedList));
+                renderSocialLinksList();
+                if (editingSocialIndex === index) closeSocialForm();
+            }).catch(function(err) {
+                alert('Error deleting link: ' + err.message);
+            });
         }
 
         // ================= SLIDER ENGINE & ADMIN DELETE =================
@@ -1717,8 +2098,7 @@
         }
 
         function deleteAdminSlider(sliderKey) {
-            var currentUser = auth.currentUser;
-            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            if (!isCurrentUserOwner()) {
                 alert('Unauthorized action.');
                 return;
             }
@@ -1890,8 +2270,7 @@
         }
 
         function toggleUserVerification(uid, status) {
-            var currentUser = auth.currentUser;
-            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            if (!isCurrentUserOwner()) {
                 alert('Unauthorized action.');
                 return;
             }
@@ -1902,8 +2281,7 @@
         }
 
         function toggleUserBan(uid, status) {
-            var currentUser = auth.currentUser;
-            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            if (!isCurrentUserOwner()) {
                 alert('Unauthorized action.');
                 return;
             }
@@ -1914,8 +2292,7 @@
         }
 
         function deleteUserRecord(uid, email) {
-            var currentUser = auth.currentUser;
-            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            if (!isCurrentUserOwner()) {
                 alert('Unauthorized action.');
                 return;
             }
@@ -2115,8 +2492,7 @@
         }
 
         function deleteAdminPost(rawId) {
-            var currentUser = auth.currentUser;
-            if (!currentUser || currentUser.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+            if (!isCurrentUserOwner()) {
                 alert('Unauthorized action.');
                 return;
             }
@@ -2428,47 +2804,6 @@
             }
         }
 
-        // ================= SOCIAL LINKS =================
-        function toggleAddLinkForm() {
-            var form = document.getElementById('addLinkFormBox');
-            form.style.display = (form.style.display === 'none') ? 'block' : 'none';
-        }
-
-        function saveCustomSocialLink() {
-            var name = document.getElementById('customLinkName').value.trim();
-            var logo = document.getElementById('customLinkLogo').value.trim();
-            var url = document.getElementById('customLinkUrl').value.trim();
-            if(!name || !url) { alert('Please enter both platform name and link.'); return; }
-
-            var linkData = { name: name, logo: logo, url: url };
-            var savedLinks = JSON.parse(localStorage.getItem('vip_custom_social_links') || '[]');
-            savedLinks.push(linkData);
-            localStorage.setItem('vip_custom_social_links', JSON.stringify(savedLinks));
-
-            renderCustomSocialLinks();
-            document.getElementById('customLinkName').value = '';
-            document.getElementById('customLinkLogo').value = '';
-            document.getElementById('customLinkUrl').value = '';
-            toggleAddLinkForm();
-        }
-
-        function renderCustomSocialLinks() {
-            var savedLinks = JSON.parse(localStorage.getItem('vip_custom_social_links') || '[]');
-            var container = document.getElementById('socialLinksContainer');
-            var existingCustom = container.querySelectorAll('.custom-social-item');
-            existingCustom.forEach(function(el) { el.remove(); });
-
-            savedLinks.forEach(function(item) {
-                var a = document.createElement('a');
-                a.className = 'social-link-item custom-social-item';
-                a.href = item.url;
-                a.target = '_blank';
-                var iconHtml = item.logo ? `<img src="${item.logo}" alt="${escapeHtml(item.name)}" />` : `<span>🔗</span>`;
-                a.innerHTML = iconHtml + ' ' + escapeHtml(item.name);
-                container.appendChild(a);
-            });
-        }
-
         // ================= COMMENTS SYSTEM (HOLD MENU: EDIT/DELETE/COPY + SWIPE REPLY + OWNER + LIKES) =================
         function setReplyTarget(commentId, userName, text) {
             cancelCommentModes();
@@ -2573,7 +2908,7 @@
         function openCommentHoldMenu(commentId, commentData, displayName) {
             var currentUser = auth.currentUser;
             var isMyComment = (currentUser && commentData.userId === currentUser.uid);
-            var isOwnerAccount = (currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+            var isOwnerAccount = isCurrentUserOwner();
 
             var modal = document.getElementById('cmHoldActionModal');
             var previewBox = document.getElementById('cmHoldPreviewBox');
@@ -2865,7 +3200,7 @@
             if(!user) { alert('Please log in with VIP account to comment.'); openAuthModal(); return; }
             if(!txt || !activeCommentPostId) return;
 
-            var isOwnerAccount = (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+            var isOwnerAccount = isCurrentUserOwner();
 
             if (activeEditCommentTarget && activeEditCommentTarget.commentId) {
                 var editRef = db.ref('vip_posts/' + activeCommentPostId + '/comments/' + activeEditCommentTarget.commentId);
@@ -2915,16 +3250,22 @@
             });
         }
 
-        // ================= AUTH ENGINE (STRICT SYNC: NO AUTO-RECREATE ON DELETED ID) =================
+        // ================= AUTH ENGINE (STRICT SYNC + OWNER EDIT CONTROLS) =================
         function setLoggedOutUI() {
             var btn = document.getElementById('authTriggerBtn');
             var avatarWrap = document.getElementById('avatarWrapper');
             var headerBadge = document.getElementById('headerVerifiedBadge');
             var adminOption = document.getElementById('adminDashboardLink');
+            var editAboutBtn = document.getElementById('editAboutTriggerBtn');
+
             if (btn) btn.style.display = 'inline-block';
             if (avatarWrap) avatarWrap.style.display = 'none';
             if (headerBadge) headerBadge.style.display = 'none';
             if (adminOption) adminOption.style.display = 'none';
+            if (editAboutBtn) editAboutBtn.style.display = 'none';
+
+            toggleAboutEditMode(false);
+            renderSocialLinksList();
             document.querySelectorAll('.like-btn').forEach(function(b) { b.classList.remove('active-like'); });
         }
 
@@ -2935,6 +3276,7 @@
             var headerBadge = document.getElementById('headerVerifiedBadge');
             var dropdownHeader = document.getElementById('dropdownUserHeader');
             var adminOption = document.getElementById('adminDashboardLink');
+            var editAboutBtn = document.getElementById('editAboutTriggerBtn');
 
             if (currentUserListenerRef) {
                 currentUserListenerRef.off();
@@ -2942,7 +3284,6 @@
             }
 
             if(user) {
-                // Force reload token to check if user was deleted in Firebase Authentication
                 user.reload().then(function() {
                     var isAdmin = (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
 
@@ -2950,7 +3291,6 @@
                     currentUserListenerRef.on('value', function(snap) {
                         var data = snap.val();
 
-                        // If user record is missing in Realtime Database and not in the middle of Login/Register, sign out cleanly
                         if (!data) {
                             if (!isExplicitLoginOrRegister) {
                                 auth.signOut().then(function() {
@@ -2971,6 +3311,9 @@
                         btn.style.display = 'none';
                         avatarWrap.style.display = 'block';
                         adminOption.style.display = isAdmin ? 'block' : 'none';
+                        if (editAboutBtn) editAboutBtn.style.display = isAdmin ? 'inline-block' : 'none';
+
+                        renderSocialLinksList();
 
                         avatar.src = (data && data.profilePhotoURL) ? data.profilePhotoURL : 'https://via.placeholder.com/34?text=U';
 
@@ -2997,7 +3340,6 @@
                         }
                     });
                 }).catch(function() {
-                    // User account was deleted in Firebase Authentication
                     auth.signOut().then(function() {
                         setLoggedOutUI();
                     });
@@ -3181,16 +3523,23 @@
         }
 
         function openContactModal() { 
-            renderCustomSocialLinks();
+            closeSocialForm();
+            renderSocialLinksList();
             document.getElementById('contact-modal').style.display = 'flex'; 
         }
-        function openAboutModal() { document.getElementById('about-modal').style.display = 'flex'; }
+        function openAboutModal() { 
+            toggleAboutEditMode(false);
+            renderAboutInfoView();
+            document.getElementById('about-modal').style.display = 'flex'; 
+        }
 
         function closeModal(e, id) { if(e.target.id === id) closeModalDirect(id); }
         function closeModalDirect(id) { 
             var modal = document.getElementById(id);
             if(modal) modal.style.display = 'none';
             if(id === 'media-viewer-modal') document.getElementById('mediaModalBody').innerHTML = '';
+            if(id === 'about-modal') toggleAboutEditMode(false);
+            if(id === 'contact-modal') closeSocialForm();
             if(id === 'comment-modal') {
                 closeCommentHoldMenu();
                 cancelCommentModes();
@@ -3208,9 +3557,9 @@
         };
 
         window.onload = function() {
+            initSiteSettingsSync();
             initSlider();
             setupCards();
-            renderCustomSocialLinks();
         };
     </script>
 </body>
